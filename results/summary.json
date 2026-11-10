@@ -5,26 +5,26 @@
   "workers": 23,
   "clock_limit": 180.0,
   "decision_timeout": 10.0,
-  "wall_seconds": 45.01576523401309,
+  "wall_seconds": 45.8156895370048,
   "all_valid": true,
   "clock_stats": {
     "frontier": {
-      "max_clock_used": 7.525,
-      "min_clock_remaining": 172.475,
-      "max_response_seconds": 0.041473383011179976,
-      "max_startup_seconds": 1.5901051589898998
+      "max_clock_used": 7.978,
+      "min_clock_remaining": 172.022,
+      "max_response_seconds": 0.19902369900955819,
+      "max_startup_seconds": 1.640635174990166
     },
     "frontier_frozen": {
-      "max_clock_used": 5.879,
-      "min_clock_remaining": 174.121,
-      "max_response_seconds": 0.005902122997213155,
-      "max_startup_seconds": 1.566497100997367
+      "max_clock_used": 5.857,
+      "min_clock_remaining": 174.143,
+      "max_response_seconds": 0.009653611996327527,
+      "max_startup_seconds": 1.6215925399883417
     },
     "monte_carlo": {
-      "max_clock_used": 14.152,
-      "min_clock_remaining": 165.848,
-      "max_response_seconds": 0.005671084989444353,
-      "max_startup_seconds": 0.06569181400118396
+      "max_clock_used": 14.272,
+      "min_clock_remaining": 165.728,
+      "max_response_seconds": 0.009854058997007087,
+      "max_startup_seconds": 0.06416709499899298
     }
   },
   "standings": [
@@ -33,21 +33,21 @@
       "wins": 2,
       "losses": 0,
       "ties": 0,
-      "net": 71615
+      "net": 72590
     },
     {
       "bot": "frontier",
       "wins": 1,
       "losses": 1,
       "ties": 0,
-      "net": -26255
+      "net": -40812
     },
     {
       "bot": "frontier_frozen",
       "wins": 0,
       "losses": 2,
       "ties": 0,
-      "net": -45360
+      "net": -31778
     }
   ]
 }
