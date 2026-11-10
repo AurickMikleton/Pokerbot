@@ -42,27 +42,7 @@ class Player(Bot):
                 self.net.weight.copy_(torch.from_numpy(z["weight"]))
                 self.net.bias.copy_(torch.from_numpy(z["bias"]))
             self.base = [v.detach().clone() for v in self.net.parameters()]
-            self.optimizers = (
-                torch.optim.Muon(
-                    [self.net.weight],
-                    lr=1e-3,
-                    momentum=0.9,
-                    weight_decay=0.0,
-                ),
-                torch.optim.SGD(
-                    [self.net.bias],
-                    lr=0.01,
-                    momentum=0.9,
-                ),
-            )
-            self.schedulers = tuple(
-                torch.optim.lr_scheduler.CosineAnnealingLR(
-                    optimizer,
-                    T_max=1000,  # T_max needs to be tuned or pinned to max games played
-                    eta_min=1e-6,
-                )
-                for optimizer in self.optimizers
-            )
+            self.optimizer = torch.optim.AdamW(self.net.parameters(), lr=3e-4)
         else:
             self.net = NumpyPolicy(root / "initial.npz")
 
@@ -108,15 +88,10 @@ class Player(Bot):
                     (v - b).square().sum()
                     for v, b in zip(self.net.parameters(), self.base)
                 )
-                for optimizer in self.optimizers:
-                    optimizer.zero_grad(set_to_none=True)
-
+                self.optimizer.zero_grad(set_to_none=True)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(self.net.parameters(), 1.0)
-
-                for optimizer, scheduler in zip(self.optimizers, self.schedulers):
-                    optimizer.step()
-                    scheduler.step()
+                self.optimizer.step()
             else:
                 for x, action, mask in self.trace:
                     self.net.update(x, action, advantage / len(self.trace), mask)
