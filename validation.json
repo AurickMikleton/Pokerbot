@@ -1,5 +1,5 @@
 {
-  "unit_tests_passed": 5,
+  "unit_tests_passed": 10,
   "skeleton_integrity": "all 8 exact",
   "smoke_games": 56,
   "smoke_hands": 5600,
@@ -22,5 +22,101 @@
     "standard_error_across_seeds": 13.380508845903757,
     "all_valid": true,
     "conclusion": "Learning advantage not demonstrated; three seeds are insufficient for strong strength claims."
+  },
+  "clock_and_parallel": {
+    "full_length": {
+      "hands": 3000,
+      "repeats": 1,
+      "seed": "evaluation-2026",
+      "workers": 2,
+      "clock_limit": 180.0,
+      "decision_timeout": 10.0,
+      "wall_seconds": 113.84906829800002,
+      "all_valid": true,
+      "clock_stats": {
+        "frontier": {
+          "max_clock_used": 13.069,
+          "min_clock_remaining": 166.931,
+          "max_response_seconds": 0.29141810100009025,
+          "max_startup_seconds": 3.3116326350000236
+        },
+        "frontier_frozen": {
+          "max_clock_used": 8.975,
+          "min_clock_remaining": 171.025,
+          "max_response_seconds": 0.224276128999918,
+          "max_startup_seconds": 4.676984944000196
+        },
+        "monte_carlo": {
+          "max_clock_used": 21.843,
+          "min_clock_remaining": 158.157,
+          "max_response_seconds": 0.049332265999964875,
+          "max_startup_seconds": 0.21111894600016967
+        }
+      },
+      "standings": [
+        {
+          "bot": "monte_carlo",
+          "wins": 2,
+          "losses": 0,
+          "ties": 0,
+          "net": 17309
+        },
+        {
+          "bot": "frontier",
+          "wins": 1,
+          "losses": 1,
+          "ties": 0,
+          "net": -5525
+        },
+        {
+          "bot": "frontier_frozen",
+          "wins": 0,
+          "losses": 2,
+          "ties": 0,
+          "net": -11784
+        }
+      ]
+    },
+    "reduced_clock": {
+      "hands": 3000,
+      "repeats": 1,
+      "seed": "evaluation-2026",
+      "workers": 1,
+      "clock_limit": 12.0,
+      "decision_timeout": 10.0,
+      "wall_seconds": 17.372211090999826,
+      "all_valid": true,
+      "clock_stats": {
+        "frontier": {
+          "max_clock_used": 1.385,
+          "min_clock_remaining": 10.615,
+          "max_response_seconds": 0.24755937400004768,
+          "max_startup_seconds": 4.793158831000255
+        },
+        "frontier_numpy": {
+          "max_clock_used": 1.137,
+          "min_clock_remaining": 10.863,
+          "max_response_seconds": 0.0358737880001172,
+          "max_startup_seconds": 0.36099216499997056
+        }
+      },
+      "standings": [
+        {
+          "bot": "frontier",
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "net": 366
+        },
+        {
+          "bot": "frontier_numpy",
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "net": -366
+        }
+      ]
+    },
+    "notes": "Host timing validation; container gameplay remains unverified. Both official checkers pass."
   }
 }

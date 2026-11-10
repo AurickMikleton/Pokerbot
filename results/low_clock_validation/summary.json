@@ -1,0 +1,40 @@
+{
+  "hands": 3000,
+  "repeats": 1,
+  "seed": "evaluation-2026",
+  "workers": 1,
+  "clock_limit": 12.0,
+  "decision_timeout": 10.0,
+  "wall_seconds": 17.372211090999826,
+  "all_valid": true,
+  "clock_stats": {
+    "frontier": {
+      "max_clock_used": 1.385,
+      "min_clock_remaining": 10.615,
+      "max_response_seconds": 0.24755937400004768,
+      "max_startup_seconds": 4.793158831000255
+    },
+    "frontier_numpy": {
+      "max_clock_used": 1.137,
+      "min_clock_remaining": 10.863,
+      "max_response_seconds": 0.0358737880001172,
+      "max_startup_seconds": 0.36099216499997056
+    }
+  },
+  "standings": [
+    {
+      "bot": "frontier",
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "net": 366
+    },
+    {
+      "bot": "frontier_numpy",
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "net": -366
+    }
+  ]
+}

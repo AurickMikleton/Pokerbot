@@ -1,0 +1,266 @@
+[
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": 1179,
+        "clock_used": 11.391,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 3.3116326350000236,
+          "responses": 11577,
+          "max_response_seconds": 0.21996586800014484,
+          "p95_response_seconds": 0.0014646720001110225
+        },
+        "clock_remaining": 168.609
+      },
+      {
+        "name": "frontier_frozen",
+        "bankroll": -1179,
+        "clock_used": 8.931,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 4.676984944000196,
+          "responses": 11618,
+          "max_response_seconds": 0.224276128999918,
+          "p95_response_seconds": 0.001234418999956688
+        },
+        "clock_remaining": 171.069
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_frozen",
+        "bankroll": -2896,
+        "clock_used": 8.285,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 1.9093156240001008,
+          "responses": 11747,
+          "max_response_seconds": 0.15128973099990617,
+          "p95_response_seconds": 0.0011734679997061903
+        },
+        "clock_remaining": 171.715
+      },
+      {
+        "name": "frontier",
+        "bankroll": 2896,
+        "clock_used": 9.658,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 1.9158041830000911,
+          "responses": 11769,
+          "max_response_seconds": 0.14672816800020883,
+          "p95_response_seconds": 0.001163834000180941
+        },
+        "clock_remaining": 170.342
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": -4067,
+        "clock_used": 13.069,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 3.294149825000204,
+          "responses": 13281,
+          "max_response_seconds": 0.29141810100009025,
+          "p95_response_seconds": 0.0015702149999015091
+        },
+        "clock_remaining": 166.931
+      },
+      {
+        "name": "monte_carlo",
+        "bankroll": 4067,
+        "clock_used": 21.843,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 0.21111894600016967,
+          "responses": 12833,
+          "max_response_seconds": 0.049332265999964875,
+          "p95_response_seconds": 0.002999086000272655
+        },
+        "clock_remaining": 158.157
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "monte_carlo",
+        "bankroll": 5533,
+        "clock_used": 20.866,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 0.10078954300024634,
+          "responses": 12889,
+          "max_response_seconds": 0.03795015700006843,
+          "p95_response_seconds": 0.0030067249999774504
+        },
+        "clock_remaining": 159.134
+      },
+      {
+        "name": "frontier",
+        "bankroll": -5533,
+        "clock_used": 12.429,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 1.83822023599987,
+          "responses": 13217,
+          "max_response_seconds": 0.13694721999991089,
+          "p95_response_seconds": 0.0016852680000738474
+        },
+        "clock_remaining": 167.571
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_frozen",
+        "bankroll": -2554,
+        "clock_used": 8.975,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 1.833572527999877,
+          "responses": 13364,
+          "max_response_seconds": 0.15746442299996488,
+          "p95_response_seconds": 0.0013115940000716364
+        },
+        "clock_remaining": 171.025
+      },
+      {
+        "name": "monte_carlo",
+        "bankroll": 2554,
+        "clock_used": 18.524,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 0.10058744099978867,
+          "responses": 13008,
+          "max_response_seconds": 0.011189233000095555,
+          "p95_response_seconds": 0.002651127999797609
+        },
+        "clock_remaining": 161.476
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "monte_carlo",
+        "bankroll": 5155,
+        "clock_used": 17.195,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 0.093669270999726,
+          "responses": 13068,
+          "max_response_seconds": 0.01739760500004195,
+          "p95_response_seconds": 0.0021631059998981073
+        },
+        "clock_remaining": 162.805
+      },
+      {
+        "name": "frontier_frozen",
+        "bankroll": -5155,
+        "clock_used": 7.555,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 2.0343945700001314,
+          "responses": 13341,
+          "max_response_seconds": 0.1547454579999794,
+          "p95_response_seconds": 0.000905412000065553
+        },
+        "clock_remaining": 172.445
+      }
+    ]
+  }
+]

@@ -10,11 +10,13 @@ from skeleton.bot import Bot
 from skeleton.actions import FoldAction, CallAction, CheckAction, RaiseAction
 from skeleton.runner import run_bot,parse_args
 from policy import features,NumpyPolicy
+from clock_budget import ClockBudget
 BACKEND='torch'
 ADAPT=False
 
 class Player(Bot):
  def __init__(self):
+  self.budget=ClockBudget()
   root=Path(__file__).resolve().parent
   self.rng=random.Random(int.from_bytes(os.urandom(8),'little'))
   self.fold_count=3.; self.bet_count=10.; self.aggressive=3.; self.observed=10.
@@ -33,6 +35,10 @@ class Player(Bot):
  def handle_new_round(self,g,s,a):
   self.trace=[]; self.last_raise=False; self.raised=False
  def handle_round_over(self,g,t,a):
+  started=self.budget.begin(g)
+  try: self._handle_round_over(g,t,a)
+  finally: self.budget.end(started)
+ def _handle_round_over(self,g,t,a):
   won=t.deltas[a]>0; shown=bool(t.previous_state.hands[1-a])
   if self.raised:
    self.bet_count+=1
@@ -40,7 +46,8 @@ class Player(Bot):
   reward=t.deltas[a]/400
   advantage=float(np.clip(reward-self.mean,-1,1)); self.mean=.99*self.mean+.01*reward
   # Update only in engine callbacks, never during the opponent's turn.
-  if ADAPT and g.game_clock>12 and self.trace:
+  if ADAPT and self.budget.can_learn() and self.trace:
+   self.trace=self.trace[-ClockBudget.MAX_TRACE:]
    if BACKEND=='torch':
     torch=self.torch; x=torch.tensor(np.stack([v[0] for v in self.trace])); actions=torch.tensor([v[1] for v in self.trace]); masks=torch.tensor(np.stack([v[2] for v in self.trace]))
     loss=-advantage*self.net(x).masked_fill(~masks,-1e9).log_softmax(-1).gather(1,actions[:,None]).mean()
@@ -51,17 +58,23 @@ class Player(Bot):
  def equity(self,cards,board,budget):
   known=set(cards+board); deck=[eval7.Card(r+s) for r in '23456789TJQKA' for s in 'cdhs' if r+s not in known]
   hole=list(map(eval7.Card,cards)); shared=list(map(eval7.Card,board)); total=0.; n=0; deadline=time.perf_counter()+budget
-  while n<160 and (n<12 or time.perf_counter()<deadline):
+  while n<160 and time.perf_counter()<deadline:
    draw=self.rng.sample(deck,7-len(board)); full=shared+draw[2:]
    h=eval7.evaluate(hole+full); o=eval7.evaluate(draw[:2]+full)
    total+=1 if h>o else .5 if h==o else 0; n+=1
-  return total/n
+  return total/n if n else .5
  def get_action(self,g,s,a):
+  started=self.budget.begin(g)
+  try: return self._get_action(g,s,a)
+  finally: self.budget.end(started)
+ def _get_action(self,g,s,a):
   legal=s.legal_actions(); cost=s.pips[1-a]-s.pips[a]; pot=800-sum(s.stacks)
-  if g.game_clock<3: return CheckAction() if CheckAction in legal else FoldAction()
+  if self.budget.available<=ClockBudget.RESERVE or self.budget.remaining()<.0003: return CheckAction() if CheckAction in legal else FoldAction()
   self.observed+=1; self.aggressive+=cost>2
-  budget=min(.003,.25*g.game_clock/(max(1,3001-g.round_num)*5))
+  budget=min(.003,max(0.,self.budget.remaining()-.001))
   eq=self.equity(s.hands[a],s.deck[:s.street],budget)
+  if self.budget.remaining()<.0003:
+   return CheckAction() if CheckAction in legal else FoldAction()
   x=features(eq,s.street,a,pot,cost,s.stacks[a],self.fold_count/self.bet_count,self.aggressive/self.observed)
   if BACKEND=='torch':
    with self.torch.no_grad(): z=self.net(self.torch.from_numpy(x)).numpy().copy()

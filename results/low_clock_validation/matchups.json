@@ -1,0 +1,12 @@
+[
+  {
+    "a": "frontier",
+    "b": "frontier_numpy",
+    "repeat": 0,
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "net_a": 366,
+    "bb_per_100": 3.05,
+    "valid": true,
+    "errors": []
+  }
+]

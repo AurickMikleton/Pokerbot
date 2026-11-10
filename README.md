@@ -143,7 +143,7 @@ upstream redistribution rights before publishing the bundled snapshot publicly.
 
 ## Validation notes for this workspace
 
-Five local tests pass, including backend parity, fresh-game reset, legal actions,
+The original five local tests passed, including backend parity, fresh-game reset, legal actions,
 NumPy learning, and ranking. Both official 100-hand self-checks pass; only the
 Torch deployment requests the expected extra-library approval.
 
@@ -168,3 +168,73 @@ all valid. Adaptive Torch scored -4,430 chips against frozen Torch, averaging
 -12.31 bb/100 with 13.38 bb/100 standard error across the three duplicate seeds.
 This sample does not establish a benefit from online learning. Keep the frozen
 variant as a benchmark; do not assume the adaptive variant is strongest.
+
+
+## Parallel testing and clock controls
+
+Update the repository with `git pull`, then use `--workers` to run independent
+**duplicate matches** concurrently. Each worker runs the two seat orders in
+sequence, with fresh bot processes each time. Each match gets its own logs and
+container IDs. Bots remain single-threaded, CPU-only, and learn only during
+callbacks, consistent with the official one-core rules.
+
+```sh
+python arena.py --bots frontier frontier_frozen monte_carlo --hands 3000 --repeats 5 --workers 2 --out results/parallel
+# Final timing validation with less CPU contention
+python arena.py --bots frontier frontier_frozen monte_carlo --hands 3000 --repeats 1 --workers 1 --out results/timing
+# Intentionally reduced-clock stress test
+python arena.py --bots frontier frontier_numpy --hands 3000 --repeats 1 --workers 1 --clock 12 --out results/stress
+```
+
+Start with two workers. At most two bot processes per worker run at once;
+Torch processes consume significantly more memory than NumPy bots. Increasing
+workers on a busy machine can make each bot slower. The engine charges wall
+time, so parallel timings include scheduling contention. Use one worker or
+isolated/pinned CPU containers for final timing checks. Deal seeds remain
+identical across worker counts; Monte Carlo sample counts and stochastic action
+choices can differ with runtime load.
+
+`--clock` defaults to the official 180 seconds; `--decision-timeout` defaults to
+the official 10 seconds. Both can be lowered for stress testing. The harness
+rejects timeouts, disconnects, illegal actions and failed connections as invalid.
+`summary.json` now includes per-bot maximum clock used, minimum remaining clock,
+maximum response latency, startup latency, workers, and total wall time.
+Individual response maxima/p95 are in each bot's `.timing.json`; these measure
+engine-observed turnaround, including communication and callbacks. Pair means
+and standard errors are saved to `statistics.json`. Writes are atomic and an
+output-directory lock prevents simultaneous runs overwriting one another.
+
+The three frontier variants use the same new `clock_budget.py` controls:
+
+- Keep ten seconds of game clock in reserve; at that point, check or fold using
+  a constant-time legal fallback.
+- Allocate callback time from the remaining hands, capped at a 25 ms target.
+- Stop equity sampling at its deadline; there is no forced minimum sample count
+  that overrides the deadline.
+- Skip learning when time is tight, and cap each learning batch at eight decisions.
+- Track elapsed callback time locally so a stale server-clock message cannot
+  accidentally replenish the budget. No timer threads or background computation.
+
+These are cooperative bounds: Python/OS scheduling and native-library calls
+cannot be forcibly preempted at 25 ms. They are not a guarantee against hardware
+stalls or arbitrarily heavy host load. The official engine still enforces the
+actual ten-second response and 180-second game limits. Validate on the final
+machine/image; startup imports also must fit the ten-second connection limit.
+
+No GPU mode is used for evaluation: eval7's card evaluator runs on the CPU, and
+this policy's 12-by-4 matrix is too small to justify individual GPU transfers.
+Parallel independent CPU games are the acceleration implemented here.
+
+The supplied five-seed results show Monte Carlo beating both frontier variants.
+These clock/testing changes do not claim to fix playing strength. Keep the
+Monte Carlo baseline in the suite and evaluate strategy changes separately.
+
+
+Latest verification: ten tests passed; both official self-checks passed. The
+`parallel_clock_validation` run completed six 3,000-hand games at two workers,
+with no illegal actions, connection failures, crashes, or timeouts. Maximum
+adaptive-frontier clock use was 13.069/180 seconds, its maximum observed response
+was 0.292/10 seconds, and maximum startup across the tested bots was 4.677/10
+seconds. In `low_clock_validation`, the two frontier variants completed another
+6,000 hands with only a 12-second initial clock; both retained over 10 seconds.
+These are measured host results, not an organizer-hardware guarantee.

@@ -1,0 +1,9 @@
+[
+  {
+    "a": "frontier",
+    "b": "frontier_numpy",
+    "valid_seeds": 1,
+    "mean_bb_per_100": 3.05,
+    "seed_standard_error": null
+  }
+]

@@ -1,0 +1,15 @@
+Checking frontier against rule_book (100 hands, official settings)
+
+  [ok]   Folder has player.py and skeleton/
+  [ok]   Size: 0.1 MB of 100 MB
+  [warn] Imports libraries that aren't approved: torch. Request them by the end of week 1, or they won't be on the official machine.
+  [ok]   Connected to the engine
+  [ok]   No crashes or disconnects
+  [ok]   No illegal or garbled actions
+  [ok]   Clock: 0.35 s used in 100 hands, about 11 s per 3,000-hand game (limit 180 s)
+
+  Result: -69 chips against rule_book over 100 hands (short games are mostly luck)
+
+  Game log: /tmp/check_bot-logs-tmxn0kuk/gamelog.txt
+
+PASS: your bot is ready to submit.

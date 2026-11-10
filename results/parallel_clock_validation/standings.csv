@@ -1,0 +1,4 @@
+bot,wins,losses,ties,net
+monte_carlo,2,0,0,17309
+frontier,1,1,0,-5525
+frontier_frozen,0,2,0,-11784

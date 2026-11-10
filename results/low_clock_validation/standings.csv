@@ -1,0 +1,3 @@
+bot,wins,losses,ties,net
+frontier,1,0,0,366
+frontier_numpy,0,1,0,-366

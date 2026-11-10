@@ -1,0 +1,90 @@
+[
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": 132,
+        "clock_used": 1.385,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 4.793158831000255,
+          "responses": 5788,
+          "max_response_seconds": 0.24755937400004768,
+          "p95_response_seconds": 0.0006687999998575833
+        },
+        "clock_remaining": 10.615
+      },
+      {
+        "name": "frontier_numpy",
+        "bankroll": -132,
+        "clock_used": 1.137,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 0.36099216499997056,
+          "responses": 5751,
+          "max_response_seconds": 0.0358737880001172,
+          "p95_response_seconds": 0.0006996759998401103
+        },
+        "clock_remaining": 10.863
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_numpy",
+        "bankroll": -234,
+        "clock_used": 1.063,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 0.2191604780000489,
+          "responses": 5811,
+          "max_response_seconds": 0.03516152899965164,
+          "p95_response_seconds": 0.0007399539999823901
+        },
+        "clock_remaining": 10.937
+      },
+      {
+        "name": "frontier",
+        "bankroll": 234,
+        "clock_used": 1.37,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        },
+        "timing": {
+          "startup_seconds": 3.311273583000002,
+          "responses": 5896,
+          "max_response_seconds": 0.1995328259999951,
+          "p95_response_seconds": 0.0007850239999243058
+        },
+        "clock_remaining": 10.63
+      }
+    ]
+  }
+]

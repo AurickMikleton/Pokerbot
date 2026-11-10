@@ -1,0 +1,32 @@
+[
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "repeat": 0,
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "net_a": 4075,
+    "bb_per_100": 33.958333333333336,
+    "valid": true,
+    "errors": []
+  },
+  {
+    "a": "frontier",
+    "b": "monte_carlo",
+    "repeat": 0,
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "net_a": -9600,
+    "bb_per_100": -80.0,
+    "valid": true,
+    "errors": []
+  },
+  {
+    "a": "frontier_frozen",
+    "b": "monte_carlo",
+    "repeat": 0,
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "net_a": -7709,
+    "bb_per_100": -64.24166666666666,
+    "valid": true,
+    "errors": []
+  }
+]
