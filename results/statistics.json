@@ -1,0 +1,23 @@
+[
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "valid_seeds": 5,
+    "mean_bb_per_100": 8.761666666666667,
+    "seed_standard_error": 8.831822040527964
+  },
+  {
+    "a": "frontier",
+    "b": "monte_carlo",
+    "valid_seeds": 5,
+    "mean_bb_per_100": -52.519999999999996,
+    "seed_standard_error": 10.762021895432929
+  },
+  {
+    "a": "frontier_frozen",
+    "b": "monte_carlo",
+    "valid_seeds": 5,
+    "mean_bb_per_100": -66.83833333333334,
+    "seed_standard_error": 17.41515535707652
+  }
+]
