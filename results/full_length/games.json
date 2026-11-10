@@ -1,0 +1,122 @@
+[
+  {
+    "seed": "01deb69a6f15d7b53c88623c4e4a94c049465e57f39ffebebbc6d4fa71109873",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": -2668,
+        "clock_used": 10.82,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier_frozen",
+        "bankroll": 2668,
+        "clock_used": 8.822,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "01deb69a6f15d7b53c88623c4e4a94c049465e57f39ffebebbc6d4fa71109873",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_frozen",
+        "bankroll": -676,
+        "clock_used": 11.552,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier",
+        "bankroll": 676,
+        "clock_used": 16.745,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "7453e84d28ec193b636ea93c217a411fc6cdf1dc7ce427c94c6b4abb8bc1a58b",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": -638,
+        "clock_used": 14.916,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "monte_carlo",
+        "bankroll": 638,
+        "clock_used": 26.757,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "7453e84d28ec193b636ea93c217a411fc6cdf1dc7ce427c94c6b4abb8bc1a58b",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "monte_carlo",
+        "bankroll": -586,
+        "clock_used": 18.477,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier",
+        "bankroll": 586,
+        "clock_used": 10.261,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  }
+]

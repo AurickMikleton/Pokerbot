@@ -1,0 +1,9 @@
+bot,wins,losses,ties,net
+frontier_frozen,5,2,0,4600
+frontier_numpy,5,2,0,3745
+monte_carlo,5,2,0,2435
+rule_book,5,2,0,2161
+frontier,4,3,0,1042
+random,3,4,0,-1016
+calling_station,1,6,0,-11789
+fold,0,7,0,-1178

@@ -1,0 +1,64 @@
+{
+  "hands": 100,
+  "repeats": 1,
+  "seed": "evaluation-2026",
+  "all_valid": true,
+  "standings": [
+    {
+      "bot": "frontier_frozen",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "net": 4600
+    },
+    {
+      "bot": "frontier_numpy",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "net": 3745
+    },
+    {
+      "bot": "monte_carlo",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "net": 2435
+    },
+    {
+      "bot": "rule_book",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "net": 2161
+    },
+    {
+      "bot": "frontier",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "net": 1042
+    },
+    {
+      "bot": "random",
+      "wins": 3,
+      "losses": 4,
+      "ties": 0,
+      "net": -1016
+    },
+    {
+      "bot": "calling_station",
+      "wins": 1,
+      "losses": 6,
+      "ties": 0,
+      "net": -11789
+    },
+    {
+      "bot": "fold",
+      "wins": 0,
+      "losses": 7,
+      "ties": 0,
+      "net": -1178
+    }
+  ]
+}

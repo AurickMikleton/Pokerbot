@@ -1,0 +1,7 @@
+{
+  "seed": 17,
+  "samples": 60000,
+  "epochs": 300,
+  "training_accuracy": 0.8585666418075562,
+  "method": "synthetic heuristic imitation, not solved strategy"
+}

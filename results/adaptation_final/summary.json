@@ -1,0 +1,22 @@
+{
+  "hands": 3000,
+  "repeats": 3,
+  "seed": "evaluation-2026",
+  "all_valid": true,
+  "standings": [
+    {
+      "bot": "frontier_frozen",
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "net": 4430
+    },
+    {
+      "bot": "frontier",
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "net": -4430
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "repeat": 0,
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "net_a": -4245,
+    "bb_per_100": -35.375,
+    "valid": true
+  },
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "repeat": 1,
+    "seed": "3de6fb1f48b93ffc362228a7f35c606bc46e4834cf6f42a49d9b9ffe1025cecc",
+    "net_a": 1317,
+    "bb_per_100": 10.975,
+    "valid": true
+  },
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "repeat": 2,
+    "seed": "30316a713753d64502562dc248e16da926fc98b0165af35d49609df3e6d352d6",
+    "net_a": -1502,
+    "bb_per_100": -12.516666666666667,
+    "valid": true
+  }
+]

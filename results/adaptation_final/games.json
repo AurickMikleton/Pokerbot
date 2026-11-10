@@ -1,0 +1,182 @@
+[
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": -2513,
+        "clock_used": 7.608,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier_frozen",
+        "bankroll": 2513,
+        "clock_used": 6.027,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_frozen",
+        "bankroll": 1732,
+        "clock_used": 5.918,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier",
+        "bankroll": -1732,
+        "clock_used": 7.464,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "3de6fb1f48b93ffc362228a7f35c606bc46e4834cf6f42a49d9b9ffe1025cecc",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": -2746,
+        "clock_used": 7.467,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier_frozen",
+        "bankroll": 2746,
+        "clock_used": 5.947,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "3de6fb1f48b93ffc362228a7f35c606bc46e4834cf6f42a49d9b9ffe1025cecc",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_frozen",
+        "bankroll": -4063,
+        "clock_used": 6.048,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier",
+        "bankroll": 4063,
+        "clock_used": 7.673,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "30316a713753d64502562dc248e16da926fc98b0165af35d49609df3e6d352d6",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier",
+        "bankroll": -1497,
+        "clock_used": 7.61,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier_frozen",
+        "bankroll": 1497,
+        "clock_used": 5.947,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  },
+  {
+    "seed": "30316a713753d64502562dc248e16da926fc98b0165af35d49609df3e6d352d6",
+    "num_rounds": 3000,
+    "players": [
+      {
+        "name": "frontier_frozen",
+        "bankroll": 5,
+        "clock_used": 6.301,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      },
+      {
+        "name": "frontier",
+        "bankroll": -5,
+        "clock_used": 7.754,
+        "events": {
+          "connected": true,
+          "illegal": 0,
+          "misformatted": 0,
+          "ran_out_of_time": null,
+          "disconnected": null
+        }
+      }
+    ]
+  }
+]

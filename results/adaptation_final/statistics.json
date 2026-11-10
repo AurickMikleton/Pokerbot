@@ -1,0 +1,9 @@
+{
+  "duplicate_seeds": 3,
+  "hands_total": 18000,
+  "adaptive_net_chips": -4430,
+  "mean_bb_per_100": -12.305555555555555,
+  "standard_error_across_seeds": 13.380508845903757,
+  "all_valid": true,
+  "conclusion": "Learning advantage not demonstrated; three seeds are insufficient for strong strength claims."
+}

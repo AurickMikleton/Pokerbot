@@ -1,0 +1,22 @@
+{
+  "hands": 3000,
+  "repeats": 1,
+  "seed": "evaluation-2026",
+  "all_valid": false,
+  "standings": [
+    {
+      "bot": "frontier",
+      "wins": 0,
+      "losses": 0,
+      "ties": 1,
+      "net": 0
+    },
+    {
+      "bot": "frontier_numpy",
+      "wins": 0,
+      "losses": 0,
+      "ties": 1,
+      "net": 0
+    }
+  ]
+}

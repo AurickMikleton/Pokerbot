@@ -1,0 +1,20 @@
+[
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "repeat": 0,
+    "seed": "01deb69a6f15d7b53c88623c4e4a94c049465e57f39ffebebbc6d4fa71109873",
+    "net_a": -1992,
+    "bb_per_100": -16.6,
+    "valid": true
+  },
+  {
+    "a": "frontier",
+    "b": "monte_carlo",
+    "repeat": 0,
+    "seed": "7453e84d28ec193b636ea93c217a411fc6cdf1dc7ce427c94c6b4abb8bc1a58b",
+    "net_a": -52,
+    "bb_per_100": -0.4333333333333333,
+    "valid": true
+  }
+]

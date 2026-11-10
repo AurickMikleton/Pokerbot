@@ -1,0 +1,10 @@
+{
+  "frontier_frozen": true,
+  "monte_carlo": true,
+  "fold": true,
+  "rule_book": true,
+  "frontier": true,
+  "random": true,
+  "calling_station": true,
+  "frontier_numpy": true
+}
