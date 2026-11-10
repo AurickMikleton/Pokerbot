@@ -7,16 +7,41 @@ for key in ["OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"]:
 import random
 import time
 from pathlib import Path
-import numpy as np
 import eval7
+import numpy as np
+from skeleton.actions import CallAction, CheckAction, FoldAction, RaiseAction
 from skeleton.bot import Bot
-from skeleton.actions import FoldAction, CallAction, CheckAction, RaiseAction
-from skeleton.runner import run_bot, parse_args
-from policy import features, NumpyPolicy
-from clock_budget import ClockBudget
+from skeleton.runner import parse_args, run_bot
 
-BACKEND = "torch"
+from clock_budget import ClockBudget
+from policy import NumpyPolicy, features
+
+import torch
+
 ADAPT = True
+LEARNING_RATE = 3e-4
+# Optional filename beside this script. Save only model.correction.state_dict().
+RESIDUAL_CHECKPOINT = None
+
+
+class ResidualPolicy(torch.nn.Module):
+    def __init__(self, initial_path):
+        super().__init__()
+        self.baseline = torch.nn.Linear(12, 4)
+        self.correction = torch.nn.Sequential(
+            torch.nn.Linear(12, 6),
+            torch.nn.ReLU(),
+            torch.nn.Linear(6, 4),
+        )
+        with np.load(initial_path) as initial, torch.no_grad():
+            self.baseline.weight.copy_(torch.from_numpy(initial["weight"]))
+            self.baseline.bias.copy_(torch.from_numpy(initial["bias"]))
+            self.correction[-1].weight.zero_()
+            self.correction[-1].bias.zero_()
+        self.baseline.requires_grad_(False)
+
+    def forward(self, x):
+        return self.baseline(x) + self.correction(x)
 
 
 class Player(Bot):
@@ -30,25 +55,24 @@ class Player(Bot):
         self.observed = 10.0
         self.trace = []
         self.mean = 0.0
-        self.last_raise = False
-        if BACKEND == "torch":
-            import torch
+        self.raised = False
+        self.net = ResidualPolicy(root / "initial.npz")
 
-            torch.set_num_threads(1)
-            self.torch = torch
-            self.net = torch.nn.Linear(12, 4)
-            z = np.load(root / "initial.npz")
-            with torch.no_grad():
-                self.net.weight.copy_(torch.from_numpy(z["weight"]))
-                self.net.bias.copy_(torch.from_numpy(z["bias"]))
-            self.base = [v.detach().clone() for v in self.net.parameters()]
-            self.optimizer = torch.optim.AdamW(self.net.parameters(), lr=3e-4)
-        else:
-            self.net = NumpyPolicy(root / "initial.npz")
+        torch.set_num_threads(1)
+        if RESIDUAL_CHECKPOINT is not None:
+            state = torch.load(
+                root / RESIDUAL_CHECKPOINT, map_location="cpu", weights_only=True
+            )
+            self.net.correction.load_state_dict(state)
+        if ADAPT:
+            self.trainable = tuple(self.net.correction.parameters())
+            self.base = tuple(p.detach().clone() for p in self.trainable)
+            self.optimizer = torch.optim.AdamW(
+                self.trainable, lr=LEARNING_RATE, weight_decay=0.0
+            )
 
     def handle_new_round(self, g, s, a):
         self.trace = []
-        self.last_raise = False
         self.raised = False
 
     def handle_round_over(self, g, t, a):
@@ -71,30 +95,25 @@ class Player(Bot):
         # Update only in engine callbacks, never during the opponent's turn.
         if ADAPT and self.budget.can_learn() and self.trace:
             self.trace = self.trace[-ClockBudget.MAX_TRACE :]
-            if BACKEND == "torch":
-                torch = self.torch
-                x = torch.tensor(np.stack([v[0] for v in self.trace]))
-                actions = torch.tensor([v[1] for v in self.trace])
-                masks = torch.tensor(np.stack([v[2] for v in self.trace]))
-                loss = (
-                    -advantage
-                    * self.net(x)
-                    .masked_fill(~masks, -1e9)
-                    .log_softmax(-1)
-                    .gather(1, actions[:, None])
-                    .mean()
-                )
-                loss = loss + 0.01 * sum(
-                    (v - b).square().sum()
-                    for v, b in zip(self.net.parameters(), self.base)
-                )
-                self.optimizer.zero_grad(set_to_none=True)
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(self.net.parameters(), 1.0)
-                self.optimizer.step()
-            else:
-                for x, action, mask in self.trace:
-                    self.net.update(x, action, advantage / len(self.trace), mask)
+            x = torch.from_numpy(np.stack([v[0] for v in self.trace]))
+            actions = torch.tensor([v[1] for v in self.trace])
+            masks = torch.from_numpy(np.stack([v[2] for v in self.trace]))
+            loss = (
+                -advantage
+                * self.net(x)
+                .masked_fill(~masks, -1e9)
+                .log_softmax(-1)
+                .gather(1, actions[:, None])
+                .mean()
+            )
+            loss = loss + 0.01 * sum(
+                (p - initial).square().sum()
+                for p, initial in zip(self.trainable, self.base)
+            )
+            self.optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(self.trainable, 1.0)
+            self.optimizer.step()
 
     def equity(self, cards, board, budget):
         known = set(cards + board)
@@ -150,11 +169,8 @@ class Player(Bot):
             self.fold_count / self.bet_count,
             self.aggressive / self.observed,
         )
-        if BACKEND == "torch":
-            with self.torch.no_grad():
-                z = self.net(self.torch.from_numpy(x)).numpy().copy()
-        else:
-            z = self.net.logits(x)
+        with torch.no_grad():
+            z = self.net(torch.from_numpy(x)).numpy()
         # Restrict policy support to legal actions; two raise sizes are raise-to totals.
         mask = np.array(
             [

@@ -3,21 +3,21 @@
     "a": "frontier",
     "b": "frontier_frozen",
     "valid_seeds": 5,
-    "mean_bb_per_100": -4.025,
-    "seed_standard_error": 12.908254518803934
+    "mean_bb_per_100": -24.735,
+    "seed_standard_error": 13.666562855296783
   },
   {
     "a": "frontier",
     "b": "monte_carlo",
     "valid_seeds": 5,
-    "mean_bb_per_100": -40.775,
-    "seed_standard_error": 11.83989254831122
+    "mean_bb_per_100": -69.14,
+    "seed_standard_error": 8.456575515209714
   },
   {
     "a": "frontier_frozen",
     "b": "monte_carlo",
     "valid_seeds": 5,
-    "mean_bb_per_100": -67.14333333333333,
-    "seed_standard_error": 11.852301815821825
+    "mean_bb_per_100": -31.661666666666665,
+    "seed_standard_error": 11.845688854787822
   }
 ]
