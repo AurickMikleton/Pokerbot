@@ -1,4 +1,3 @@
 bot,wins,losses,ties,net
-monte_carlo,2,0,0,60481
-frontier_frozen,1,1,0,-4156
-frontier,0,2,0,-56325
+monte_carlo,1,0,0,18548
+frontier,0,1,0,-18548

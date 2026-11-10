@@ -14,12 +14,16 @@ from skeleton.bot import Bot
 from skeleton.runner import parse_args, run_bot
 
 from clock_budget import ClockBudget
-from policy import NumpyPolicy, features
+from policy import features
 
 import torch
+from hessian import Hessian
 
 ADAPT = True
-LEARNING_RATE = 3e-4
+LEARNING_RATE = 1e-3
+HESSIAN_DAMPING = 1.0
+HESSIAN_CG_STEPS = 5
+HESSIAN_CLOCK_RESERVE = 0.001
 # Optional filename beside this script. Save only model.correction.state_dict().
 RESIDUAL_CHECKPOINT = None
 
@@ -56,9 +60,8 @@ class Player(Bot):
         self.trace = []
         self.mean = 0.0
         self.raised = False
-        self.net = ResidualPolicy(root / "initial.npz")
-
         torch.set_num_threads(1)
+        self.net = ResidualPolicy(root / "initial.npz")
         if RESIDUAL_CHECKPOINT is not None:
             state = torch.load(
                 root / RESIDUAL_CHECKPOINT, map_location="cpu", weights_only=True
@@ -67,8 +70,11 @@ class Player(Bot):
         if ADAPT:
             self.trainable = tuple(self.net.correction.parameters())
             self.base = tuple(p.detach().clone() for p in self.trainable)
-            self.optimizer = torch.optim.AdamW(
-                self.trainable, lr=LEARNING_RATE, weight_decay=0.0
+            self.optimizer = Hessian(
+                self.net,
+                lr=LEARNING_RATE,
+                damping=HESSIAN_DAMPING,
+                cg_steps=HESSIAN_CG_STEPS,
             )
 
     def handle_new_round(self, g, s, a):
@@ -98,22 +104,20 @@ class Player(Bot):
             x = torch.from_numpy(np.stack([v[0] for v in self.trace]))
             actions = torch.tensor([v[1] for v in self.trace])
             masks = torch.from_numpy(np.stack([v[2] for v in self.trace]))
-            loss = (
-                -advantage
-                * self.net(x)
-                .masked_fill(~masks, -1e9)
-                .log_softmax(-1)
-                .gather(1, actions[:, None])
-                .mean()
-            )
-            loss = loss + 0.01 * sum(
-                (p - initial).square().sum()
-                for p, initial in zip(self.trainable, self.base)
-            )
-            self.optimizer.zero_grad(set_to_none=True)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(self.trainable, 1.0)
-            self.optimizer.step()
+
+            def loss_fn():
+                log_probs = self.net(x).masked_fill(~masks, -1e9).log_softmax(-1)
+                policy_loss = -advantage * log_probs.gather(1, actions[:, None]).mean()
+                anchor_loss = sum(
+                    (p - initial).square().sum()
+                    for p, initial in zip(self.trainable, self.base)
+                )
+                return policy_loss + 0.01 * anchor_loss
+
+            def has_time():
+                return self.budget.remaining() > HESSIAN_CLOCK_RESERVE
+
+            self.optimizer.step_closure(loss_fn, has_time=has_time)
 
     def equity(self, cards, board, budget):
         known = set(cards + board)

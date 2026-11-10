@@ -5,49 +5,36 @@
   "workers": 23,
   "clock_limit": 180.0,
   "decision_timeout": 10.0,
-  "wall_seconds": 46.45895849900262,
+  "wall_seconds": 39.281210379000186,
   "all_valid": true,
   "clock_stats": {
     "frontier": {
-      "max_clock_used": 8.318,
-      "min_clock_remaining": 171.682,
-      "max_response_seconds": 0.2756323569919914,
-      "max_startup_seconds": 1.6122431160038104
-    },
-    "frontier_frozen": {
-      "max_clock_used": 5.809,
-      "min_clock_remaining": 174.191,
-      "max_response_seconds": 0.005848589993547648,
-      "max_startup_seconds": 1.6316234739933861
+      "max_clock_used": 7.622,
+      "min_clock_remaining": 172.378,
+      "max_response_seconds": 0.18286232799982827,
+      "max_startup_seconds": 0.7176220940000348
     },
     "monte_carlo": {
-      "max_clock_used": 14.08,
-      "min_clock_remaining": 165.92,
-      "max_response_seconds": 0.006707880995236337,
-      "max_startup_seconds": 0.0712172979983734
+      "max_clock_used": 10.811,
+      "min_clock_remaining": 169.189,
+      "max_response_seconds": 0.0033475210002507083,
+      "max_startup_seconds": 0.05692568900030892
     }
   },
   "standings": [
     {
       "bot": "monte_carlo",
-      "wins": 2,
+      "wins": 1,
       "losses": 0,
       "ties": 0,
-      "net": 60481
-    },
-    {
-      "bot": "frontier_frozen",
-      "wins": 1,
-      "losses": 1,
-      "ties": 0,
-      "net": -4156
+      "net": 18548
     },
     {
       "bot": "frontier",
       "wins": 0,
-      "losses": 2,
+      "losses": 1,
       "ties": 0,
-      "net": -56325
+      "net": -18548
     }
   ]
 }
