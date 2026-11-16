@@ -1,0 +1,6 @@
+{
+  "startup_seconds": 0.021881010998185957,
+  "responses": 15716,
+  "max_response_seconds": 0.0005183150024095085,
+  "p95_response_seconds": 6.661999941570684e-05
+}
