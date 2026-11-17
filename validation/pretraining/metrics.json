@@ -1,0 +1,163 @@
+[
+  {
+    "iteration": 0,
+    "decisions": 0,
+    "hands": 0,
+    "validation": {
+      "mean_bb_per_100": 352.5,
+      "opponents": {
+        "monte_carlo": {
+          "net_chips": 36,
+          "hands": 40,
+          "mean_bb_per_100": 45.0,
+          "seed_standard_error": null
+        },
+        "rule_book": {
+          "net_chips": 528,
+          "hands": 40,
+          "mean_bb_per_100": 660.0,
+          "seed_standard_error": null
+        }
+      },
+      "all_valid": true,
+      "max_clock_used": 0.05,
+      "max_response_seconds": 0.004581422000001112,
+      "max_startup_seconds": 1.4361923930000557
+    },
+    "validation_bb_per_100": 352.5,
+    "best_iteration": 0,
+    "wall_seconds": 3.813031421000005
+  },
+  {
+    "iteration": 1,
+    "decisions": 281,
+    "hands": 80,
+    "loss": -0.013582757208496332,
+    "policy_loss": -0.010470143053680658,
+    "entropy": 0.6225238740444183,
+    "anchor_kl": 2.4596090497652767e-07,
+    "grad_norm": 0.0016694593941792846,
+    "clip_fraction": 0.0,
+    "training": {
+      "mean_bb_per_100": 209.375,
+      "opponents": {
+        "calling_station": {
+          "net_chips": 376,
+          "hands": 40,
+          "mean_bb_per_100": 470.0,
+          "seed_standard_error": null
+        },
+        "monte_carlo": {
+          "net_chips": -41,
+          "hands": 40,
+          "mean_bb_per_100": -51.24999999999999,
+          "seed_standard_error": null
+        }
+      },
+      "all_valid": true,
+      "max_clock_used": 0.055,
+      "max_response_seconds": 0.0018064729999878182,
+      "max_startup_seconds": 1.031457054999919
+    },
+    "rollout_seconds": 3.3998626699999477,
+    "hands_per_second": 23.530362183717624,
+    "fallback_decisions": 0,
+    "action_counts": {
+      "fold": 13,
+      "check_call": 201,
+      "half_pot": 32,
+      "pot": 35
+    },
+    "training_bb_per_100": 209.375,
+    "validation": {
+      "mean_bb_per_100": 113.12499999999997,
+      "opponents": {
+        "monte_carlo": {
+          "net_chips": -347,
+          "hands": 40,
+          "mean_bb_per_100": -433.75000000000006,
+          "seed_standard_error": null
+        },
+        "rule_book": {
+          "net_chips": 528,
+          "hands": 40,
+          "mean_bb_per_100": 660.0,
+          "seed_standard_error": null
+        }
+      },
+      "all_valid": true,
+      "max_clock_used": 0.054,
+      "max_response_seconds": 0.004858331000150429,
+      "max_startup_seconds": 1.0362014949998866
+    },
+    "validation_bb_per_100": 113.12499999999997,
+    "best_iteration": 0,
+    "wall_seconds": 10.409651933000077
+  },
+  {
+    "iteration": 2,
+    "decisions": 287,
+    "hands": 80,
+    "loss": -0.026045188307762146,
+    "policy_loss": -0.022830205038189888,
+    "entropy": 0.6430100798606873,
+    "anchor_kl": 3.329520154693455e-06,
+    "grad_norm": 0.0029150869231671095,
+    "clip_fraction": 0.0,
+    "training": {
+      "mean_bb_per_100": 477.5,
+      "opponents": {
+        "calling_station": {
+          "net_chips": 342,
+          "hands": 40,
+          "mean_bb_per_100": 427.50000000000006,
+          "seed_standard_error": null
+        },
+        "monte_carlo": {
+          "net_chips": 422,
+          "hands": 40,
+          "mean_bb_per_100": 527.5,
+          "seed_standard_error": null
+        }
+      },
+      "all_valid": true,
+      "max_clock_used": 0.058,
+      "max_response_seconds": 0.0044491619999007526,
+      "max_startup_seconds": 0.9980907039998783
+    },
+    "rollout_seconds": 3.2359249399999044,
+    "hands_per_second": 24.722452307562598,
+    "fallback_decisions": 0,
+    "action_counts": {
+      "fold": 16,
+      "check_call": 191,
+      "half_pot": 38,
+      "pot": 42
+    },
+    "training_bb_per_100": 477.5,
+    "validation": {
+      "mean_bb_per_100": 41.875,
+      "opponents": {
+        "monte_carlo": {
+          "net_chips": -461,
+          "hands": 40,
+          "mean_bb_per_100": -576.25,
+          "seed_standard_error": null
+        },
+        "rule_book": {
+          "net_chips": 528,
+          "hands": 40,
+          "mean_bb_per_100": 660.0,
+          "seed_standard_error": null
+        }
+      },
+      "all_valid": true,
+      "max_clock_used": 0.048,
+      "max_response_seconds": 0.0031492349999098224,
+      "max_startup_seconds": 1.0829133319998618
+    },
+    "validation_bb_per_100": 41.875,
+    "best_iteration": 0,
+    "wall_seconds": 16.919237578000093
+  }
+]

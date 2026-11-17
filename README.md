@@ -4,6 +4,21 @@ A local research workspace and standalone submission bots for the November 2026
 participant guide. Python 3.12. This is a tested starting implementation, not a
 claim of tournament-winning strength or guaranteed improvement from learning.
 
+## Opponent-selected pretraining
+
+`train.py` now trains the current residual model against selected engine bots,
+with parallel rollouts, PPO updates, validation-based checkpoint selection and
+live telemetry. It preserves the Hessian adaptation added to the frontier.
+
+```sh
+python train.py --opponents calling_station rule_book monte_carlo --iterations 20 --hands 1000 --workers 2 --out runs/frontier-v1
+```
+
+Open `runs/frontier-v1/report.html` during training. The selected standalone bot
+is saved under `runs/frontier-v1/export/frontier/`; repository weights are not
+automatically overwritten. See [the pretraining guide](docs/pretraining.md) for
+budgets, metrics, GPU updates, checkpoint loading and deployment.
+
 ## Quick start
 
 ```sh
@@ -59,7 +74,7 @@ Shipped `initial.npz` files contain the same 12-input, 4-action PyTorch-trained
 linear policy. `training.json` records the run. Rebuild with:
 
 ```sh
-python train.py --samples 60000 --epochs 300 --seed 17
+python warmstart.py --samples 60000 --epochs 300 --seed 17
 ```
 
 Offline training imitates a conservative equity/pot-odds teacher on synthetic

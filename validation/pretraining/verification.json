@@ -1,0 +1,20 @@
+{
+  "unit_tests_passed": 17,
+  "smoke_iterations": 2,
+  "training_opponents": [
+    "calling_station",
+    "monte_carlo"
+  ],
+  "validation_opponents": [
+    "rule_book",
+    "monte_carlo"
+  ],
+  "training_hands": 160,
+  "validation_hands": 240,
+  "all_rollouts_valid": true,
+  "best_iteration": 0,
+  "official_check_hands": 3000,
+  "official_check_clock_seconds": 9.68,
+  "purpose": "Pipeline and deployment validation only; tiny smoke rollouts do not establish strategy strength.",
+  "cuda_tested": false
+}

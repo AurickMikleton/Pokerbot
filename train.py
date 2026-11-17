@@ -1,24 +1,5 @@
-"""Offline PyTorch behavioral warm start; no claim of equilibrium or RL pretraining."""
-import argparse,json,sys
-from pathlib import Path
-import numpy as np
-import torch
-ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'bots/frontier'))
-from policy import teacher
+"""Offline, opponent-selected PPO pretraining. See docs/pretraining.md."""
+from pretraining import main
 
-def main():
- p=argparse.ArgumentParser(); p.add_argument('--samples',type=int,default=60000); p.add_argument('--epochs',type=int,default=100); p.add_argument('--seed',type=int,default=17); a=p.parse_args()
- torch.set_num_threads(1); torch.manual_seed(a.seed); rng=np.random.default_rng(a.seed)
- x=rng.random((a.samples,12),dtype=np.float32); x[:,1]=rng.choice([0,.6,.8,1],a.samples); x[:,2]=rng.integers(2,size=a.samples)
- x[:,4]*=x[:,3]; x[:,6]=x[:,4]/np.maximum(.001,x[:,3]+x[:,4]); x[:,9]=x[:,0]**2; x[:,10]=1; x[:,11]=x[:,4]>.005
- y=np.array([teacher(row) for row in x]); net=torch.nn.Linear(12,4); opt=torch.optim.Adam(net.parameters(),lr=.04)
- tx=torch.from_numpy(x); ty=torch.from_numpy(y)
- for _ in range(a.epochs):
-  opt.zero_grad(); loss=torch.nn.functional.cross_entropy(net(tx),ty); loss.backward(); opt.step()
- # Same immutable initialization for each game and backend.
- for name in ['frontier','frontier_frozen','frontier_numpy']:
-  np.savez(ROOT/'bots'/name/'initial.npz',weight=net.weight.detach().numpy(),bias=net.bias.detach().numpy())
- report={'seed':a.seed,'samples':a.samples,'epochs':a.epochs,'training_accuracy':float((net(tx).argmax(1)==ty).float().mean()),'method':'synthetic heuristic imitation, not solved strategy'}
- (ROOT/'training.json').write_text(json.dumps(report,indent=2)); print(report)
-if __name__=='__main__': main()
+if __name__ == '__main__':
+    main()

@@ -1,3 +1,4 @@
+import torch
 import importlib.util,sys
 from pathlib import Path
 import numpy as np
@@ -11,13 +12,13 @@ from policy import NumpyPolicy
 def test_backend_parity_and_fresh_start():
  a=player.Player(); b=player.Player(); npnet=NumpyPolicy(ROOT/'bots/frontier/initial.npz')
  x=np.arange(12,dtype=np.float32)/12
- with a.torch.no_grad(): z=a.net(a.torch.from_numpy(x)).numpy()
+ with torch.no_grad(): z=a.net(torch.from_numpy(x)).numpy()
  np.testing.assert_allclose(z,npnet.logits(x),atol=1e-5)
  s=RoundState(0,0,[1,2],[399,398],[['As','Ah'],[]],[],None); g=GameState(0,180,1)
- a.handle_new_round(g,s,0); a.get_action(g,s,0); a.handle_round_over(g,TerminalState([100,-100],s),0)
- assert any(not a.torch.equal(v,w) for v,w in zip(a.net.parameters(),b.net.parameters()))
+ a.handle_new_round(g,s,0); a.trace=[(np.full(12,.5,dtype=np.float32),0,np.ones(4,dtype=bool))]; a.budget.now=lambda:0.; a.handle_round_over(g._replace(round_num=3000),TerminalState([100,-100],s),0)
+ assert any(not torch.equal(v,w) for v,w in zip(a.net.parameters(),b.net.parameters()))
  c=player.Player()
- assert all(a.torch.equal(v,w) for v,w in zip(b.net.parameters(),c.net.parameters()))
+ assert all(torch.equal(v,w) for v,w in zip(b.net.parameters(),c.net.parameters()))
 
 def test_legal_actions_and_bounds():
  bot=player.Player(); g=GameState(0,180,1)

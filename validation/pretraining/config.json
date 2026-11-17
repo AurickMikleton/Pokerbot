@@ -1,0 +1,38 @@
+{
+  "opponents": [
+    "calling_station",
+    "monte_carlo"
+  ],
+  "eval_opponents": [
+    "rule_book",
+    "monte_carlo"
+  ],
+  "iterations": 2,
+  "hands": 20,
+  "blocks_per_opponent": 1,
+  "eval_hands": 20,
+  "eval_blocks": 1,
+  "eval_every": 1,
+  "workers": 2,
+  "epochs": 2,
+  "batch_size": 1024,
+  "lr": 0.001,
+  "clip": 0.2,
+  "entropy": 0.005,
+  "anchor_kl": 0.02,
+  "device": "cpu",
+  "seed": 17,
+  "initial_checkpoint": null,
+  "out": "/workspace/work/pretrain-final-smoke",
+  "log_every_hands": 5,
+  "method": "opponent-selected clipped PPO on real engine rollouts",
+  "baseline_sha256": "5afbfba1e02f16c79f9441fe7d6fb1cdf5f2dbd8a34a3b07a836e7073136ca1d",
+  "source_sha256": {
+    "clock_budget.py": "f136bf81a88ebd43871d2cf6713492ba6e698caad1f3e466624f1f50b3fba7ea",
+    "newton.py": "4028cafc9f9400ae7c45d2816df3185fadc2e7b3de24027f90adc2418aeb9c94",
+    "player.py": "1909477134f87dc26761f585e9cd1f99c3b3846d5f405fa473c99f710dc00f60",
+    "hessian.py": "52356bac7418a16ac80242eef1d74fddfe05c6a4da5d77867ea835ccf126f2e1",
+    "policy.py": "23163d767e6cca37b2795470c563c1c0c7d0c3a304018fec4becd9bd719fcaf7"
+  },
+  "validation": "fixed disjoint deal seeds, adaptation disabled; validation used for checkpoint selection"
+}

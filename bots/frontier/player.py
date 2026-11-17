@@ -25,18 +25,22 @@ HESSIAN_DAMPING = 1.0
 HESSIAN_CG_STEPS = 5
 HESSIAN_CLOCK_RESERVE = 0.001
 # Optional filename beside this script. Save only model.correction.state_dict().
-RESIDUAL_CHECKPOINT = None
+RESIDUAL_CHECKPOINT = "pretrained.pt"
 
 
 class ResidualPolicy(torch.nn.Module):
     def __init__(self, initial_path):
         super().__init__()
         self.baseline = torch.nn.Linear(12, 4)
-        self.correction = torch.nn.Sequential(
-            torch.nn.Linear(12, 6),
-            torch.nn.ReLU(),
-            torch.nn.Linear(6, 4),
-        )
+        # Identical initial correction in every fresh game, even without a checkpoint.
+        # Keep initialization independent of offline minibatch/action RNG state.
+        with torch.random.fork_rng(devices=[]):
+            torch.default_generator.manual_seed(17)
+            self.correction = torch.nn.Sequential(
+                torch.nn.Linear(12, 6),
+                torch.nn.ReLU(),
+                torch.nn.Linear(6, 4),
+            )
         with np.load(initial_path) as initial, torch.no_grad():
             self.baseline.weight.copy_(torch.from_numpy(initial["weight"]))
             self.baseline.bias.copy_(torch.from_numpy(initial["bias"]))
@@ -62,7 +66,7 @@ class Player(Bot):
         self.raised = False
         torch.set_num_threads(1)
         self.net = ResidualPolicy(root / "initial.npz")
-        if RESIDUAL_CHECKPOINT is not None:
+        if RESIDUAL_CHECKPOINT is not None and (root / RESIDUAL_CHECKPOINT).is_file():
             state = torch.load(
                 root / RESIDUAL_CHECKPOINT, map_location="cpu", weights_only=True
             )

@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "best": {
+    "iteration": 0,
+    "validation_bb_per_100": 352.5,
+    "checkpoint_sha256": "defd2806f8c224622b5af9c237d9b91b2a854daf3fa1317062e7f50c8c8e48e4",
+    "opponents": [
+      "calling_station",
+      "monte_carlo"
+    ],
+    "validation_opponents": [
+      "rule_book",
+      "monte_carlo"
+    ],
+    "adaptation_during_validation": false
+  },
+  "export": "/workspace/work/pretrain-final-smoke/export/frontier",
+  "iterations": 2,
+  "wall_seconds": 16.922413091999942,
+  "training_hands": 160
+}

@@ -1,3 +1,4 @@
+import torch
 import json
 from pathlib import Path
 import subprocess
@@ -47,7 +48,7 @@ def test_reserve_skips_expensive_work_and_weight_updates():
     before = [v.detach().clone() for v in bot.net.parameters()]
     assert isinstance(bot.get_action(game,state,0),FoldAction)
     bot.handle_round_over(game,TerminalState([-1,1],state),0)
-    assert all(bot.torch.equal(v,b) for v,b in zip(bot.net.parameters(),before))
+    assert all(torch.equal(v,b) for v,b in zip(bot.net.parameters(),before))
     free = state._replace(pips=[2,2])
     assert isinstance(bot.get_action(game,free,0),CheckAction)
 
