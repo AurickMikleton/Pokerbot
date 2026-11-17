@@ -19,7 +19,7 @@ from policy import features
 import torch
 from hessian import Hessian
 
-ADAPT = True
+ADAPT = False
 LEARNING_RATE = 1e-3
 HESSIAN_DAMPING = 1.0
 HESSIAN_CG_STEPS = 5
