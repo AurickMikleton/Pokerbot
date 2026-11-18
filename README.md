@@ -172,8 +172,10 @@ upstream redistribution rights before publishing the bundled snapshot publicly.
 
 The consolidated experiment record — shipped-bot strength, the improvement
 timeline, and a table of every variant tried with its measured result — is in
-[docs/results.md](docs/results.md). Run-nable copies of the variants are under
-`bots/exp_*` with [bots/EXPERIMENTS.md](bots/EXPERIMENTS.md).
+[docs/results.md](docs/results.md). Runnable copies of the variants are under
+`bots/exp_*` with [bots/EXPERIMENTS.md](bots/EXPERIMENTS.md); the opponent
+stress-test suite (archetypes and Monte-Carlo variants) is described in
+[bots/OPPONENTS.md](bots/OPPONENTS.md).
 
 The local suite passes (`pytest`), covering baseline parity, fresh-game reset,
 legal actions, NumPy learning, ranking, pretraining, and clock behaviour. Both

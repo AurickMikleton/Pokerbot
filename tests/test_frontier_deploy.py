@@ -83,6 +83,24 @@ def test_passive_opponent_bets_bigger():
     assert passive.amount > normal.amount
 
 
+def test_tight_folder_is_not_treated_as_a_station():
+    # Rarely bets but folds a lot: must not get the passive value-sizing branch.
+    bot = bot_with([-9, 0.0, 1.5, -9])
+    bot.fold_count, bot.bet_count = 8, 10
+    bot.aggressive, bot.observed = 2, 100
+    assert isinstance(bot.get_action(GAME, facing_bet(), 0), CallAction)
+
+
+def test_ultra_tight_opponent_gets_attacked():
+    # Rarely bets and folds almost everything: bluff/steal when checked to.
+    bot = bot_with([-9, 2.0, 1.0, -9])
+    bot.fold_count, bot.bet_count = 8, 10
+    bot.aggressive, bot.observed = 2, 100
+    assert isinstance(bot.get_action(GAME, checked_to(), 0), RaiseAction)
+    fresh = bot_with([-9, 2.0, 1.0, -9])
+    assert isinstance(fresh.get_action(GAME, checked_to(), 0), CheckAction)
+
+
 def test_illegal_branches_fall_back_to_legal_actions():
     bot = bot_with([9, -9, -9, -9])  # wants to fold while checked to
     assert isinstance(bot.get_action(GAME, checked_to(), 0), CheckAction)

@@ -14,6 +14,8 @@ extend-exclude = [
     "bots/rule_book",
     "bots/*/skeleton",
     "bots/exp_*",
+    "bots/mc_*",
+    "bots/arch_*",
     ".venv",
     "runs",
 ]

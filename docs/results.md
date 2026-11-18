@@ -197,7 +197,34 @@ named in each row. All are duplicate-match bb/100 with seed-level SE.
   uniform over-raising, not a specific spot.
 - **Small preflop/turn adjustments** were inside the noise.
 
-## 7. Limitations and next steps
+## 7. Opponent robustness suite
+
+A dedicated opponent suite (`bots/OPPONENTS.md`) was built to look for
+exploits: eleven hand-written archetypes (TAG, LAG, nit, trapper, river
+trapper, overbetter, small-ball, maniac, wide 3-bettor, balanced, adaptive) and
+fourteen parameterised Monte-Carlo variants. The archetypes are weaker than the
+house bot (they lose 175–490 bb/100 to `monte_carlo`); the Monte-Carlo variants
+are competitive, and several beat `monte_carlo` by +100 bb/100 or more.
+
+Every opponent lost to `frontier` except one class:
+
+- **`mc_tight3`** — ultra-tight (plays only ~5% of hands), large value bets,
+  folds most bets — beat the pre-fix `frontier` by **53–83 bb/100**.
+  Why: the passive branch treated any rarely-betting opponent as a calling
+  station and doubled value-bet sizes into a range of monsters, while calling
+  those bets with equity estimated against a random hand.
+- Probe data separated the regimes: `mc_tight3` folds 83–88% of bets and bets
+  only 2–3% of the time; `monte_carlo` folds 66–73% and bets 20%;
+  `calling_station` folds ~0% and bets 0%.
+- The shipped bot now has an **ultra-tight regime** (fold rate > 0.78 and bet
+  rate < 0.10): steal/bluff when checked to, and discount equity by 0.70 when
+  facing their bets. The station branch additionally requires a low fold rate.
+- Result: `frontier` vs `mc_tight3` is now **−8…−18 bb/100** (down from
+  53–83; a small residual edge within a few standard errors of parity), with no
+  measurable change vs `monte_carlo` (+63…+81), `rule_book`, `calling_station`
+  or `fold`.
+
+## 8. Limitations and next steps
 
 - Everything is tuned against the house bots; the tournament opponents are
   other teams. The passive branch and the −2.0 penalty are the most

@@ -176,5 +176,23 @@
     "hands": "1200 x 3 duplicate seeds",
     "all_valid": true,
     "note": "aggressive-opponent behaviour is unchanged; 3x/5x scored higher against a pure calling station and were not chosen"
+  },
+  "opponent_robustness": {
+    "suite": "bots/OPPONENTS.md (11 archetypes, 14 Monte-Carlo variants)",
+    "finding": "ultra-tight value bettor (mc_tight3) beat the pre-fix frontier by 53-83 bb/100",
+    "fix": "ultra-tight branch: steal/bluff vs rare-betting high-folding opponents; equity discount vs their bets; station branch requires low fold rate",
+    "frontier_vs_mc_tight3_after_fix_bb_per_100": -7.9,
+    "frontier_vs_mc_tight3_seed_se": 4.5,
+    "before_fix_range_bb_per_100": [
+      -53.2,
+      -83.1
+    ],
+    "frontier_vs_monte_carlo_after_fix_bb_per_100": 63.4,
+    "frontier_vs_monte_carlo_seed_se": 7.1,
+    "weak_archetypes_frontier_range_bb_per_100": [
+      110.6,
+      405.7
+    ],
+    "all_valid": true
   }
 }

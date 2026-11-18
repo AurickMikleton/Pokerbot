@@ -24,6 +24,16 @@ MAX_TRACE = 8
 # after the flop, except against opponents that almost never bet.
 POSTFLOP_RAISE_BIAS = -2.0
 PASSIVE_RATIO = 0.04
+# A true station never bets *and* does not fold. A tight opponent can also
+# bet rarely, but its bets are strong and it folds to pressure; keep them apart.
+STATION_FOLD_RATE = 0.35
+# Ultra-tight opponents (rarely bet, fold almost every bet) are best attacked
+# by stealing/bluffing; their few bets should be respected.
+ULTRA_FOLD_RATE = 0.78
+ULTRA_BET_RATE = 0.10
+ULTRA_RAISE_BIAS = 3.0
+ULTRA_PREFLOP_BIAS = 1.0
+ULTRA_EQUITY_DISCOUNT = 0.70
 # Value-bet bigger when the opponent does not fold: 2x the normal sizes.
 PASSIVE_VALUE_SCALE = 2.0
 
@@ -107,9 +117,18 @@ class Player(Bot):
             return CheckAction() if CheckAction in legal else FoldAction()
         self.observed += 1
         self.aggressive += cost > 2
-        self.passive_now = self.aggressive / max(1.0, self.observed) <= PASSIVE_RATIO
+        self.passive_now = (
+            self.aggressive / max(1.0, self.observed) <= PASSIVE_RATIO
+            and self.fold_count / self.bet_count <= STATION_FOLD_RATE
+        )
         budget = min(0.003, max(0.0, self.budget.remaining() - 0.001))
         eq = self.equity(s.hands[a], s.deck[: s.street], budget)
+        ultra = (
+            self.fold_count / self.bet_count > ULTRA_FOLD_RATE
+            and self.aggressive / max(1.0, self.observed) < ULTRA_BET_RATE
+        )
+        if s.street > 0 and cost > 0 and ultra:
+            eq *= ULTRA_EQUITY_DISCOUNT
         if self.budget.remaining() < 0.0003:
             return CheckAction() if CheckAction in legal else FoldAction()
         x = features(
@@ -134,9 +153,17 @@ class Player(Bot):
         )
         z[~mask] = -1e9
         if s.street > 0:
-            bias = 0.0 if self.passive_now else POSTFLOP_RAISE_BIAS
+            if self.passive_now:
+                bias = 0.0
+            elif cost <= 0 and ultra:
+                bias = ULTRA_RAISE_BIAS
+            else:
+                bias = POSTFLOP_RAISE_BIAS
             z[2] += bias
             z[3] += bias
+        elif ultra and cost <= 1:
+            z[2] += ULTRA_PREFLOP_BIAS
+            z[3] += ULTRA_PREFLOP_BIAS
         choice = int(np.argmax(z))
         self.trace.append((x, choice, mask))
         if choice == 0:
