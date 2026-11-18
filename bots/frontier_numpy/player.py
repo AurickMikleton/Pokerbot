@@ -21,8 +21,9 @@ from skeleton.runner import parse_args, run_bot
 
 MAX_TRACE = 8
 # Same deployment calibration as `frontier`: the learned policy over-raises
-# after the flop. Preflop actions are untouched.
+# after the flop, except against opponents that almost never bet.
 POSTFLOP_RAISE_BIAS = -2.0
+PASSIVE_RATIO = 0.04
 
 
 class Player(Bot):
@@ -129,8 +130,10 @@ class Player(Bot):
         )
         z[~mask] = -1e9
         if s.street > 0:
-            z[2] += POSTFLOP_RAISE_BIAS
-            z[3] += POSTFLOP_RAISE_BIAS
+            passive = self.aggressive / max(1.0, self.observed) <= PASSIVE_RATIO
+            bias = 0.0 if passive else POSTFLOP_RAISE_BIAS
+            z[2] += bias
+            z[3] += bias
         choice = int(np.argmax(z))
         self.trace.append((x, choice, mask))
         if choice == 0:

@@ -145,5 +145,22 @@
     "hands": 15000,
     "all_valid": true,
     "change": "greedy actions plus the same postflop raise calibration; keeps the NumPy SGD updates"
+  },
+  "frontier_passive_switch": {
+    "trigger": "opponent betting frequency <= 0.04 of our decisions",
+    "vs_fixed_calibration_bb_per_100": 3.8,
+    "vs_fixed_calibration_seed_se": 2.6,
+    "vs_calling_station_bb_per_100": 404.16,
+    "vs_calling_station_seed_se": 5.5,
+    "previous_vs_calling_station_bb_per_100": 211.32,
+    "vs_monte_carlo_bb_per_100": 91.93,
+    "vs_monte_carlo_seed_se": 18.76,
+    "vs_rule_book_bb_per_100": 150.34,
+    "vs_rule_book_seed_se": 11.51,
+    "vs_fold_bb_per_100": 30.47,
+    "vs_fold_seed_se": 0.3,
+    "round_robin_record": "5-0 on seeds switch1 and switch2",
+    "hands": "1200 x 4 duplicate seeds",
+    "all_valid": true
   }
 }

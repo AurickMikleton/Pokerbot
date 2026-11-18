@@ -29,6 +29,10 @@ SAMPLE_ACTIONS = False
 # A small logit penalty on both raise actions improved head-to-head results by
 # ~2x the standard error across several seed sets; preflop stealing is unchanged.
 POSTFLOP_RAISE_BIAS = -2.0
+# Against an opponent that almost never bets, value betting beats that defensive
+# calibration. 0.04 of decisions facing a bet cleanly separates passive bots
+# (0.00) from aggressive ones (0.06-0.24) in measured games.
+PASSIVE_RATIO = 0.04
 
 
 class ResidualPolicy(torch.nn.Module):
@@ -143,8 +147,10 @@ class Player(Bot):
         )
         z[~mask] = -1e9
         if s.street > 0:
-            z[2] += POSTFLOP_RAISE_BIAS
-            z[3] += POSTFLOP_RAISE_BIAS
+            passive = self.aggressive / max(1.0, self.observed) <= PASSIVE_RATIO
+            bias = 0.0 if passive else POSTFLOP_RAISE_BIAS
+            z[2] += bias
+            z[3] += bias
         if SAMPLE_ACTIONS:
             probs = np.exp(z - z.max())
             probs /= probs.sum()

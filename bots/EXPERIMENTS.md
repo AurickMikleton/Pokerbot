@@ -50,6 +50,8 @@ All are relative to greedy actions without calibration.
 | `exp_river3` | −2 flop/turn, −3 river | Slightly worse than −2 everywhere |
 | `exp_b_flop` / `b_turn` / `b_river` / `b_flopturn` | Penalty on only those streets | All worse; every street needs it |
 | `exp_detect15` / `detect25` | Relax to −0.5 when the opponent rarely bets | Better vs passives, lost the mirror matchup; 4–1 vs 5–0 |
+| `exp_switch04` | Drop the penalty entirely when the opponent's betting frequency ≤ 0.04 | **Shipped as the passive-opponent branch**: 5–0, +193 bb/100 vs `calling_station` |
+| `exp_switch06` | Same switch at 0.06 | Triggered too often vs aggressive bots; worse than 0.04 |
 | `exp_call05` / `fold05` | +0.5 to call / fold postflop | Neutral |
 | `exp_pre_m05` / `pre_p05` | ±0.5 preflop raise bias | Neutral / slightly worse |
 | `exp_pf45` / `pf50` | Fold preflop facing a bet when equity < 0.45/0.50 | Mixed; worse vs `monte_carlo` |

@@ -65,6 +65,14 @@ def test_postflop_raise_calibration():
     assert isinstance(bot.get_action(GAME, facing_bet(), 0), CallAction)
 
 
+def test_passive_opponent_relaxes_raise_penalty():
+    bot = bot_with([-9, 0.0, 1.5, -9])
+    bot.aggressive, bot.observed = 1, 100  # ~0.02: opponent almost never bets
+    assert isinstance(bot.get_action(GAME, facing_bet(), 0), RaiseAction)
+    bot.aggressive, bot.observed = 40, 100  # ~0.40: aggressive opponent
+    assert isinstance(bot.get_action(GAME, facing_bet(), 0), CallAction)
+
+
 def test_illegal_branches_fall_back_to_legal_actions():
     bot = bot_with([9, -9, -9, -9])  # wants to fold while checked to
     assert isinstance(bot.get_action(GAME, checked_to(), 0), CheckAction)
