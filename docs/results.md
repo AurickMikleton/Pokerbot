@@ -1,0 +1,211 @@
+# Frontier bot: what it does and how every variant performed
+
+This is the consolidated record of the bot work: the shipped policy, the
+measured progression, and every experiment that was tried (successful or not).
+Raw per-variant numbers are also summarized in `validation.json`; runnable
+copies of the variants live in `bots/exp_*` and are described in
+`bots/EXPERIMENTS.md`.
+
+## 1. Current status
+
+Three bots ship; all pass `upstream/check_bot.py` and are rules-compliant.
+
+| Bot | Runtime | Role |
+|---|---|---|
+| `frontier` | PyTorch (approved; single-threaded inference only) | Primary submission |
+| `frontier_numpy` | NumPy + eval7 | Default-library fallback, at parity with `frontier` |
+| `frontier_frozen` | PyTorch | Ablation: same weights, sampled actions instead of greedy |
+
+Final measured strength (1,200-hand duplicate matches × 3 seeds; bb/100 with
+seed-level standard error; positive = the bot wins):
+
+| Bot | vs `monte_carlo` | vs `rule_book` | vs `calling_station` | vs `fold` | Record |
+|---|---|---|---|---|---|
+| `frontier` | **+67.4 ± 16.3** | **+114.0 ± 38.8** | **+1483.3 ± 83.8** | **+29.7 ± 0.2** | 5–0 |
+| `frontier_numpy` | +59.3 ± 27.7 | +138.8 ± 40.4 | +1549.2 ± 88.3 | +30.1 ± 0.3 | 4–1 (lost to `frontier`) |
+| `frontier_frozen` | −67.0 ± 18.2 | +39.1 ± 4.7 | +379.5 ± 28.4 | +44.3 ± 0.1 | 3–3 |
+
+`frontier` vs `frontier_numpy`: +7.1 ± 12.7 bb/100 — statistical parity.
+
+## 2. How the bot works
+
+### Inputs
+
+`bots/frontier/policy.py` exposes one 12-value feature vector per decision:
+
+| # | Feature | Meaning |
+|---|---|---|
+| 0 | `equity` | Monte Carlo showdown equity (160 samples, ≤3 ms budget) |
+| 1 | `street / 5` | 0 = preflop, 0.6 flop, 0.8 turn, 1.0 river |
+| 2 | `seat` | 0 = button/small blind, 1 = big blind |
+| 3 | `pot / 800` | pot relative to the 400-chip starting stacks |
+| 4 | `cost / 400` | chips needed to call, normalised |
+| 5 | `stack / 400` | our remaining stack |
+| 6 | `cost / (pot + cost)` | pot odds |
+| 7 | `fold_rate` | opponent folds to our bets: `(folds+3)/(bets+10)` |
+| 8 | `aggression` | fraction of our decisions where we faced a bet |
+| 9 | `equity²` | non-linear equity |
+| 10 | `1` | bias |
+| 11 | `cost > 2` | facing-bet flag |
+
+Equity is estimated by dealing random run-outs with `eval7` against a uniform
+random opponent hand. No opponent hole cards or deck information are used.
+
+### Policy and deployment
+
+- A 12 → 4 linear layer (`initial.npz`) produces logits for four action classes:
+  **fold**, **check/call**, **raise ~half pot**, **raise ~pot**.
+- Deployment takes the **highest-probability legal action** (greedy). The
+  optional 12 → 6 → 4 residual correction (`pretrained.pt`) is supported but
+  **not shipped** — see below.
+- Illegal classes are masked; raise-to amounts are clamped to
+  `round_state.raise_bounds()`.
+
+### Two measured calibrations
+
+1. **Postflop raise penalty** (`POSTFLOP_RAISE_BIAS = -2.0` on both raise logits,
+   postflop only). The raw policy raised far too often after the flop.
+2. **Passive-opponent branch** (`PASSIVE_RATIO = 0.04`): if the opponent has
+   faced a bet in ≤4% of our decisions, the penalty is dropped and value-bet
+   sizes are doubled (`PASSIVE_VALUE_SCALE = 2.0`). Measured betting frequencies:
+   `calling_station`/`fold` = 0.00, `monte_carlo` = 0.06–0.21, `rule_book` = 0.24.
+
+### Clock and safety
+
+- BLAS/OpenMP thread counts set to 1 before imports; `torch.set_num_threads(1)`;
+  inference inside `torch.no_grad`.
+- No in-game training, no threads, no timers, no file writes, no network.
+- `ClockBudget`: keeps 10 s of the 180 s game clock in reserve, hands out
+  deadline-bounded callbacks (≤25 ms), and never replenishes from a stale
+  server clock. Measured use: ~3.6 s / 180 s, max response <10 ms.
+
+### NumPy fallback
+
+`frontier_numpy` uses the same weights and deployment logic in pure NumPy,
+plus a small online SGD update at hand end (≤8 decisions, stopped when the
+clock is tight). It reaches parity with the PyTorch bot.
+
+## 3. Measured progression
+
+| Step | Comparison | Result (bb/100) |
+|---|---|---|
+| Original shipped bot (sampling + residual) | vs `monte_carlo` | **−63.8 ± 13.4** (−108.4 ± 16.7 in another seed set) |
+| Greedy deployment instead of sampling | greedy vs sampling, same checkpoint | **+64.5 ± 36.4** and **+51.0 ± 18.1** |
+| Drop the residual checkpoint | untrained baseline vs shipped checkpoint, both greedy | **+42.9 ± 10.1** |
+| Postflop raise calibration −2.0 | calibrated vs uncalibrated greedy | **+77.3 ± 4.2** |
+| Passive-opponent switch | switch vs fixed calibration | **+3.8 ± 2.6** head-to-head; **+193** vs `calling_station` |
+| Passive value sizing 2× | 2× vs 1× (passive branch only) | **+1114** vs `calling_station` |
+| Overall | calibrated bot vs original shipped bot | **+95.1 ± 17.5** |
+
+## 4. Every experiment
+
+Comparisons are against the control used in that experiment; the control is
+named in each row. All are duplicate-match bb/100 with seed-level SE.
+
+### 4.1 Deployment
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_old_frontier` | Original: sampled actions + residual checkpoint | vs `monte_carlo` −63.8 ± 13.4 |
+| `exp_argmax` | Same checkpoint, greedy | +64.5 ± 36.4 / +51.0 ± 18.1 vs sampling; +28.3 ± 8.0 vs `monte_carlo` |
+| `exp_argmax_lowtemp` | Temperature-8 sampling | Between sampling and greedy |
+| `exp_precise` | 1,000 equity samples instead of 160 | +8.6 ± 12.6 vs 160 samples (not significant) |
+
+### 4.2 Residual training and distillation
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_distill_lin` | Teacher distillation on 56k real-state features, linear | −18.1 ± 19.0 vs `frontier` |
+| `exp_distill_res` | Same data, residual MLP | `frontier` better by 22.9 ± 16.2 |
+| `exp_ck0000` … `exp_ck0020` | PPO checkpoints from `runs/frontier-v1`, greedy | Untrained `ck0000` beat `ck0012` by 41.7 ± 19.7 and `monte_carlo` by 41.9; trained checkpoints ranged −50 … +5 vs `monte_carlo` |
+| `exp_t0000` … `exp_tbest` | Greedy-validated PPO run | Untrained checkpoint best again (`t0000` +39.4 vs `monte_carlo`; `tbest` +23.6) |
+
+### 4.3 Raise calibration
+
+| Bot | Postflop raise bias | Result |
+|---|---|---|
+| `exp_bias_m025` / `m05` / `m10` | −0.25 / −0.5 / −1.0 | +50.3 / +41.3 / +50.7 vs uncalibrated |
+| `exp_bias_m15` / `m20` / `m225` / `m25` / `m30` | −1.5 / −2.0 / −2.25 / −2.5 / −3.0 | Monotone improvement to −2.0; −2.0…−2.5 within noise (≤5), −3.0 slightly worse |
+| `exp_bias_m50` / `m100` | −5.0 / −10.0 | Worse by 26.8 / 31.8 vs −2.0 (too passive) |
+| `exp_bias_p05` | +0.5 | Worse by 58.2 vs −2.0 |
+| `exp_cond_facing` | −2.5 only when facing a bet | +28.3 vs uncalibrated, but −86.8 vs −2.0 |
+| `exp_cond_raised` | −2.5 only when re-raising | +5.6 vs uncalibrated |
+| `exp_cond_postflop` | −2.5 postflop (≈ fixed) | +59.2 vs uncalibrated |
+| `exp_cond_facing_plus` | −2.5 facing, +0.5 checked | +33.0 vs uncalibrated |
+| `exp_eqgate` | −2.5 only when equity < 0.5 | Worse by 86.8 vs −2.0 |
+| `exp_eqgate2` | +0.5 if equity > 0.6 else −2.5 | Worse by 118.4 |
+| `exp_adapt` | Bias scaled by observed aggression | Worse by 50.8 |
+| `exp_river3` | −2 flop/turn, −3 river | Worse by 3.3 |
+| `exp_b_flop` / `b_turn` / `b_river` / `b_flopturn` | Penalty on only those streets | Worse by 79.3 / 84.0 / 35.0 / 84.7 vs all streets |
+
+### 4.4 Other deployment knobs
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_size_small` / `size_large` / `size_xl` | Bet sizes 0.33/0.75, 0.75/1.5, 1.0/2.0 | Neutral (±5) |
+| `exp_smallsize` | −2.0 plus small sizes | Neutral (−3.2) |
+| `exp_call05` / `fold05` | +0.5 to call / fold postflop | Neutral |
+| `exp_pre_m05` / `pre_p05` | ±0.5 preflop raise bias | Neutral / 9.8 worse |
+| `exp_pf45` / `pf50` | Fold preflop facing a bet when equity < 0.45/0.50 | +6.2 head-to-head (45) but −36 vs `monte_carlo`; mixed |
+| `exp_switch04` | Passive switch at 0.04 (**shipped**) | +2.8/+7.1 vs fixed; +193 vs `calling_station`; 5–0 |
+| `exp_switch06` | Passive switch at 0.06 | Worse by 26.1 vs fixed |
+| `exp_detect15` / `detect25` | −0.5 instead of 0 when passive | Better vs MC/passives but lost head-to-head to `−2.0` (+64.9 / +48.5) |
+| `exp_passive_size15` / `20` / `30` / `50` | Passive branch with 1.5× / 2× / 3× / 5× sizes | vs `calling_station` +908 / +1455 / +2185 / +2611; 2× shipped (3×/5× overfit a pure station) |
+
+### 4.5 EV / range policy (alternative architecture)
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_ev` | Equity vs narrowing ranges, board-connected calling range, EV over fold/call/bet sizes, measured fold table | vs `monte_carlo` −18.7 ± 12.2; vs `rule_book` +49.8; vs `calling_station` +763.0; lost to the learned policy by 58.6 |
+| `exp_ev_passive` | `exp_ev` with postflop raises disabled | Worse |
+| `exp_ev_value` | `exp_ev` raising only with strong equity | Worse |
+
+### 4.6 NumPy deployment
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_n_greedy` | Greedy NumPy, no calibration | Better than sampling; learning helps (+32.1 vs no-learn) |
+| `exp_n_greedy_bias` | Greedy + −2.0 + SGD (**shipped**) | +113.0 ± 10.2 vs the old NumPy bot; −4.1 ± 7.1 vs `frontier` (parity) |
+| `exp_n_greedy_bias_nolearn` | Same without SGD | Slightly worse |
+
+## 5. Methodology and noise
+
+- **Duplicate matches**: each repeat plays two 3,000-hand (or shorter) games
+  with identical deals and swapped seats; chips are summed. This cancels most
+  card luck. `bb/100 = net_chips / (2 × hands) × 50`.
+- **Uncertainty**: standard errors are computed across independent repeat
+  seeds, not across hands. `monte_carlo` and `rule_book` are stochastic, so
+  their matchups carry SEs of 5–40 bb/100; `fold` and `calling_station` are
+  nearly deterministic (SE < 1).
+- **Sample sizes**: exploratory sweeps used 1,000–1,500 hands × 3–5 seeds;
+  final checks used 1,200 hands × 3 seeds. Differences below ~10 bb/100 are
+  usually not resolvable, except in low-variance matchups.
+- **Sources**: evaluation outputs are summarized in `validation.json`; the
+  per-run directories were scratch data. `bots/exp_*` lets every variant be
+  re-run with `arena.py`.
+
+## 6. What did not work, and why
+
+- **PPO residual training** consistently produced checkpoints that played
+  *worse* greedily than the untrained teacher imitation. Training optimizes the
+  sampled policy; its mode (what deployment plays) drifted away from good play.
+- **Teacher distillation** (95% agreement on real states vs 88% for the shipped
+  weights) did not translate into strength: the teacher is not optimal, and the
+  synthetic-feature training happened to learn better decision boundaries.
+- **Adaptive/conditional raise gating** (equity, aggression, per-street) all
+  lost to the single fixed postflop penalty. The policy's failure mode was
+  uniform over-raising, not a specific spot.
+- **Small preflop/turn adjustments** were inside the noise.
+
+## 7. Limitations and next steps
+
+- Everything is tuned against the house bots; the tournament opponents are
+  other teams. The passive branch and the −2.0 penalty are the most
+  overfitting-prone choices. The passive branch only fires on opponents that
+  literally almost never bet.
+- The bot is a single deterministic strategy; a strong team could exploit its
+  fixed thresholds over 3,000 hands.
+- The next meaningful step is architectural, not more threshold tuning: a
+  precomputed CFR-style blueprint or self-play training with a strength-based
+  (greedy) objective, plus richer features (range-aware equity, SPR, board
+  texture).

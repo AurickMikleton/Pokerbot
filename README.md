@@ -170,6 +170,11 @@ upstream redistribution rights before publishing the bundled snapshot publicly.
 
 ## Validation notes for this workspace
 
+The consolidated experiment record — shipped-bot strength, the improvement
+timeline, and a table of every variant tried with its measured result — is in
+[docs/results.md](docs/results.md). Run-nable copies of the variants are under
+`bots/exp_*` with [bots/EXPERIMENTS.md](bots/EXPERIMENTS.md).
+
 The local suite passes (`pytest`), covering baseline parity, fresh-game reset,
 legal actions, NumPy learning, ranking, pretraining, and clock behaviour. Both
 official 100-hand self-checks pass; only the Torch deployment requests the
