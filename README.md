@@ -28,6 +28,8 @@ python3.12 -m venv .venv
 pip install numpy eval7 pytest
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pytest tests -q
+# Head-to-head strength check (minutes; real engine games)
+python bench.py --hands 1000 --repeats 3
 # Optional lint/format pass (not needed to run the bots)
 pip install ruff && ruff check . && ruff format --check .
 # Small health check; does not establish playing strength
@@ -63,7 +65,7 @@ diagnostic standings; do not use their ranks to select a bot.
 | calling_station | Upstream check/call baseline | stdlib |
 | rule_book | Upstream high-card/pair rules | stdlib |
 | monte_carlo | Upstream equity, pot odds, simple fold-rate exploitation | eval7 |
-| frontier | Pretrained PyTorch residual policy over equity features | torch, NumPy, eval7 |
+| frontier | Greedy PyTorch linear policy over equity features (optional residual) | torch, NumPy, eval7 |
 | frontier_frozen | Same features and sampling with a linear policy; no weight updates | torch, NumPy, eval7 |
 | frontier_numpy | Exported linear policy with NumPy online gradient updates | NumPy, eval7 |
 
@@ -88,15 +90,16 @@ clamped to the engine's bounds. Monte Carlo equity samples uniformly random
 opponent hands, with a small bounded decision budget. This does not perform
 range inference and can overestimate equity against tight aggression.
 
-`frontier` adds a pretrained 12 → 6 → 4 residual correction on top of that frozen
-baseline (`pretrained.pt`) and never updates its weights during a game. It tracks
-public betting pressure and folds to our bets as features only. Every process
-starts from the same checkpoint; there is no cross-game persistence or opponent
-identity database. `frontier_frozen` is the same policy without the correction,
-and `frontier_numpy` is the linear policy with small NumPy SGD updates at hand
-end, stopped at low clock. Online learning is noisy and can make play worse;
-evaluate it against the frozen variants over many seeds. A fresh residual without
-a checkpoint is exactly the linear baseline.
+`frontier` plays the 12 → 4 linear policy greedily (highest-probability legal
+action) and never updates its weights during a game. An optional 12 → 6 → 4
+residual correction (`pretrained.pt`) can be added by offline training; the
+shipped bot has none, because greedy validation found every trained correction
+scored worse than the plain baseline. `frontier_frozen` is the same policy with
+random action sampling and serves as the greedy-vs-sampling ablation;
+`frontier_numpy` is the linear policy with small NumPy SGD updates at hand end,
+stopped at low clock. Rollouts for training enable sampling through
+`SAMPLE_ACTIONS`, so PPO explores; deployment is always greedy. Online learning
+is noisy and can make play worse; evaluate it over many seeds with `bench.py`.
 
 ## Rules and submission
 
@@ -181,6 +184,14 @@ Docker image and build cache were removed to restore disk space.
 secret; build with `--secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt`.
 Allow several gigabytes of free disk for two simultaneous Torch containers,
 especially with Docker's VFS storage driver.
+
+The current `frontier` (greedy linear policy, no residual checkpoint) was
+measured with 1,500-hand duplicate matches over four seeds: **+92.3 ± 19.1 bb/100
+against the previously shipped bot**, +37.1 ± 6.3 against `monte_carlo` (which
+beat the old bot by 108.4 bb/100), +196.8 against `rule_book`, +385.5 against
+`calling_station`, and +58.2 against the sampling `frontier_frozen`. All runs
+valid. Greedy validation also replaced sampled validation in `train.py`; every
+trained correction checkpoint scored below the plain baseline, so none ships.
 
 `results/adaptation_final/` records an older adaptive-residual build, not the
 current `frontier` (which ships frozen) or `frontier_numpy` (linear SGD). It

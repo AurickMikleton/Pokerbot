@@ -33,6 +33,7 @@ from player import ResidualPolicy
 COLLECTOR = """import json
 from pathlib import Path
 import player_base as base
+base.SAMPLE_ACTIONS = True  # collect stochastic trajectories for PPO
 from skeleton.runner import run_bot, parse_args
 
 class Player(base.Player):
@@ -102,12 +103,15 @@ def snapshot_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def stage_bot(folder, checkpoint, baseline, action_seed, log_every_hands):
+def stage_bot(folder, checkpoint, baseline, action_seed, log_every_hands, collect):
+    """Copy the frontier bot; training copies also install the trajectory collector."""
     shutil.copytree(
         FRONTIER, folder, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "pretrained.pt")
     )
     shutil.copy2(baseline, folder / "initial.npz")
     shutil.copy2(checkpoint, folder / "pretrained.pt")
+    if not collect:
+        return  # validation runs the exact greedy deployment policy
     (folder / "player.py").rename(folder / "player_base.py")
     (folder / "player.py").write_text(COLLECTOR)
     save_json(
@@ -128,6 +132,7 @@ def rollout(job):
             job["baseline"],
             job["action_seed"] + seat,
             job["log_every_hands"],
+            job["collect"],
         )
         players = [("learner", str(bot)), (job["opponent"], str(ROOT / "bots" / job["opponent"]))]
         if seat:
@@ -154,13 +159,14 @@ def rollout(job):
                 if player["name"] == "learner":
                     total += player["bankroll"]
             games.append(game)
-            trajectory = [
-                json.loads(line) for line in (bot / "trajectory.jsonl").read_text().splitlines()
-            ]
-            valid &= len(trajectory) == job["hands"]
-            for hand in trajectory:
-                hand["opponent"] = job["opponent"]
-            records.extend(trajectory)
+            if job["collect"]:
+                trajectory = [
+                    json.loads(line) for line in (bot / "trajectory.jsonl").read_text().splitlines()
+                ]
+                valid &= len(trajectory) == job["hands"]
+                for hand in trajectory:
+                    hand["opponent"] = job["opponent"]
+                records.extend(trajectory)
         except Exception as exc:
             valid = False
             errors.append(f"{type(exc).__name__}: {exc}")
@@ -196,6 +202,7 @@ def collect(args, checkpoint, phase, iteration, opponents, hands, blocks):
                     block=block,
                     deck_seed=deck_seed,
                     action_seed=action_seed,
+                    collect=phase == "train",
                     checkpoint=checkpoint,
                     baseline=args.out / "baseline.npz",
                     hands=hands,

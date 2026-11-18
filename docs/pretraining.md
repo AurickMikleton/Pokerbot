@@ -80,14 +80,17 @@ across iterations; the JSON stores the numerical score and uncertainty.
 The collector's log writes exist **only in temporary/local training bot copies**.
 They are never added to the competition Player or exported submission. The
 export loads a fixed `pretrained.pt` correction once at process startup and never
-updates it, so every game starts from the same weights. Without a pretrained
+updates it, so every game starts from the same weights. Deployed play is greedy
+(argmax over the masked policy); the collector enables `SAMPLE_ACTIONS` so
+rollouts sample and the PPO ratios carry signal. Without a pretrained
 file the zero-initialized residual is exactly the linear baseline. The baseline
 `.npz` format and unchanged skeleton are preserved.
 
 Validation selects the model, so it is not a final unbiased test. After selecting,
 run fresh tournament deal seeds with `arena.py`, including full-length games and
-all house bots. The deployed `frontier` never adapts, so validation and
-deployment see the same policy. Training against weak opponents can overfit;
+all house bots. Validation now plays the deployed greedy policy (training
+rollouts still sample), so a checkpoint is promoted only if it actually wins
+games. Training against weak opponents can overfit;
 Monte Carlo remains a useful stronger baseline.
 No improvement or equilibrium-play guarantee is implied by finishing a run.
 

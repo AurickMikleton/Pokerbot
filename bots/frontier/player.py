@@ -22,6 +22,9 @@ from skeleton.runner import parse_args, run_bot
 
 # Optional file beside this script holding model.correction.state_dict().
 RESIDUAL_CHECKPOINT = "pretrained.pt"
+# Deployment plays the most likely action; offline collectors flip this on so
+# rollouts explore and the importance ratios stay informative.
+SAMPLE_ACTIONS = False
 
 
 class ResidualPolicy(torch.nn.Module):
@@ -135,9 +138,12 @@ class Player(Bot):
             ]
         )
         z[~mask] = -1e9
-        probs = np.exp(z - z.max())
-        probs /= probs.sum()
-        choice = self.rng.choices(range(4), weights=probs)[0]
+        if SAMPLE_ACTIONS:
+            probs = np.exp(z - z.max())
+            probs /= probs.sum()
+            choice = self.rng.choices(range(4), weights=probs)[0]
+        else:
+            choice = int(np.argmax(z))
         self.record(x, choice, mask)
         if choice == 0:
             return FoldAction()
