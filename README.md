@@ -67,7 +67,7 @@ diagnostic standings; do not use their ranks to select a bot.
 | monte_carlo | Upstream equity, pot odds, simple fold-rate exploitation | eval7 |
 | frontier | Greedy PyTorch linear policy over equity features (optional residual) | torch, NumPy, eval7 |
 | frontier_frozen | Same features and sampling with a linear policy; no weight updates | torch, NumPy, eval7 |
-| frontier_numpy | Exported linear policy with NumPy online gradient updates | NumPy, eval7 |
+| frontier_numpy | Greedy linear policy, NumPy online updates, same calibration | NumPy, eval7 |
 
 The public upstream house bots satisfy the request for internet-sourced stronger
 baselines; they are competent educational heuristics, not professional agents.

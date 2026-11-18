@@ -1,4 +1,4 @@
-"""NumPy-only variant: online SGD updates, no PyTorch dependency at runtime."""
+"""NumPy-only variant: greedy linear policy with online SGD, no PyTorch needed."""
 
 import os
 
@@ -20,6 +20,9 @@ from skeleton.bot import Bot
 from skeleton.runner import parse_args, run_bot
 
 MAX_TRACE = 8
+# Same deployment calibration as `frontier`: the learned policy over-raises
+# after the flop. Preflop actions are untouched.
+POSTFLOP_RAISE_BIAS = -2.0
 
 
 class Player(Bot):
@@ -125,9 +128,10 @@ class Player(Bot):
             ]
         )
         z[~mask] = -1e9
-        probs = np.exp(z - z.max())
-        probs /= probs.sum()
-        choice = self.rng.choices(range(4), weights=probs)[0]
+        if s.street > 0:
+            z[2] += POSTFLOP_RAISE_BIAS
+            z[3] += POSTFLOP_RAISE_BIAS
+        choice = int(np.argmax(z))
         self.trace.append((x, choice, mask))
         if choice == 0:
             return FoldAction()

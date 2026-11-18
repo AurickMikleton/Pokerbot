@@ -136,5 +136,14 @@
     "round_robin_record": "5-0 at seed ship1, 6-0 at seed final3",
     "all_valid": true,
     "note": "greedy actions; trained residual checkpoints scored below the plain baseline and are not shipped"
+  },
+  "frontier_numpy_calibrated": {
+    "vs_previous_numpy_bot_bb_per_100": 113.04,
+    "vs_previous_numpy_seed_se": 10.18,
+    "vs_torch_frontier_bb_per_100": -4.08,
+    "vs_torch_frontier_seed_se": 7.14,
+    "hands": 15000,
+    "all_valid": true,
+    "change": "greedy actions plus the same postflop raise calibration; keeps the NumPy SGD updates"
   }
 }
