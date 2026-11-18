@@ -114,10 +114,13 @@ contact anyone, or publish code. Key constraints implemented here:
 - Unchanged `skeleton/`, top-level `player.py`, tiny shipped weight files.
 
 **PyTorch is not approved by default.** The guide permits only stdlib, eval7,
-and NumPy unless an extra library is approved by the organizer. Request PyTorch
-by the stated library-request deadline before submitting `frontier`. Use
-`frontier_numpy` for a deployment that requires only default allowed libraries;
-it is still pretrained offline with PyTorch. Do not vendor Torch to evade approval.
+and NumPy unless an extra library is approved by the organizer. This team's
+PyTorch request was approved on the condition that it is single-threaded and
+never trains during the opponent's turn; `frontier` forces the BLAS/OpenMP
+thread counts to 1, calls `torch.set_num_threads(1)`, runs inference only under
+`torch.no_grad`, and has no in-game training at all. Use `frontier_numpy` for a
+deployment that requires only default allowed libraries; it is still pretrained
+offline with PyTorch. Do not vendor Torch to evade approval.
 
 Run the official checker from the upstream directory:
 

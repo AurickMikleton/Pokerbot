@@ -15,5 +15,10 @@ correction can be added by `train.py`; no checkpoint ships because greedy
 validation found the residual underperformed the plain baseline. Offline
 collectors enable exploratory sampling (see docs/pretraining.md).
 
-This bot needs organizer approval for PyTorch. Use `frontier_numpy` for a
+PyTorch was approved by the organizer for this team. The bot keeps the
+approval conditions: `OMP_NUM_THREADS`/`MKL_NUM_THREADS`/`OPENBLAS_NUM_THREADS`
+are set to 1 before the numerical imports, `torch.set_num_threads(1)` runs
+before any tensor work, and every forward pass is inference-only under
+`torch.no_grad`. It never trains during a game and does no work outside its own
+turn (no threads, timers or background processes). `frontier_numpy` remains the
 default-library-only deployment.
