@@ -52,6 +52,7 @@ All are relative to greedy actions without calibration.
 | `exp_detect15` / `detect25` | Relax to −0.5 when the opponent rarely bets | Better vs passives, lost the mirror matchup; 4–1 vs 5–0 |
 | `exp_switch04` | Drop the penalty entirely when the opponent's betting frequency ≤ 0.04 | **Shipped as the passive-opponent branch**: 5–0, +193 bb/100 vs `calling_station` |
 | `exp_switch06` | Same switch at 0.06 | Triggered too often vs aggressive bots; worse than 0.04 |
+| `exp_passive_size15` / `size20` / `size30` / `size50` | Passive branch plus 1.5x / 2x / 3x / 5x value-bet sizes | All improve vs callers; 2x shipped (3x/5x scored higher against a pure station but risk overfitting) |
 | `exp_call05` / `fold05` | +0.5 to call / fold postflop | Neutral |
 | `exp_pre_m05` / `pre_p05` | ±0.5 preflop raise bias | Neutral / slightly worse |
 | `exp_pf45` / `pf50` | Fold preflop facing a bet when equity < 0.45/0.50 | Mixed; worse vs `monte_carlo` |

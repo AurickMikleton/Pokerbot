@@ -162,5 +162,19 @@
     "round_robin_record": "5-0 on seeds switch1 and switch2",
     "hands": "1200 x 4 duplicate seeds",
     "all_valid": true
+  },
+  "frontier_passive_value_sizing": {
+    "scale": 2.0,
+    "vs_calling_station_bb_per_100": 1483.27,
+    "vs_calling_station_seed_se": 83.84,
+    "before_switch_vs_calling_station_bb_per_100": 211.32,
+    "switch_only_vs_calling_station_bb_per_100": 404.16,
+    "vs_monte_carlo_bb_per_100": 67.41,
+    "vs_rule_book_bb_per_100": 114.03,
+    "vs_fold_bb_per_100": 29.69,
+    "round_robin_record": "frontier 5-0, frontier_numpy 4-1 at seed ship3",
+    "hands": "1200 x 3 duplicate seeds",
+    "all_valid": true,
+    "note": "aggressive-opponent behaviour is unchanged; 3x/5x scored higher against a pure calling station and were not chosen"
   }
 }

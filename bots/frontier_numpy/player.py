@@ -24,6 +24,8 @@ MAX_TRACE = 8
 # after the flop, except against opponents that almost never bet.
 POSTFLOP_RAISE_BIAS = -2.0
 PASSIVE_RATIO = 0.04
+# Value-bet bigger when the opponent does not fold: 2x the normal sizes.
+PASSIVE_VALUE_SCALE = 2.0
 
 
 class Player(Bot):
@@ -38,6 +40,7 @@ class Player(Bot):
         self.trace = []
         self.mean = 0.0
         self.raised = False
+        self.passive_now = False
         self.net = NumpyPolicy(root / "initial.npz")
 
     def handle_new_round(self, g, s, a):
@@ -104,6 +107,7 @@ class Player(Bot):
             return CheckAction() if CheckAction in legal else FoldAction()
         self.observed += 1
         self.aggressive += cost > 2
+        self.passive_now = self.aggressive / max(1.0, self.observed) <= PASSIVE_RATIO
         budget = min(0.003, max(0.0, self.budget.remaining() - 0.001))
         eq = self.equity(s.hands[a], s.deck[: s.street], budget)
         if self.budget.remaining() < 0.0003:
@@ -130,8 +134,7 @@ class Player(Bot):
         )
         z[~mask] = -1e9
         if s.street > 0:
-            passive = self.aggressive / max(1.0, self.observed) <= PASSIVE_RATIO
-            bias = 0.0 if passive else POSTFLOP_RAISE_BIAS
+            bias = 0.0 if self.passive_now else POSTFLOP_RAISE_BIAS
             z[2] += bias
             z[3] += bias
         choice = int(np.argmax(z))
@@ -141,7 +144,8 @@ class Player(Bot):
         if choice == 1:
             return CheckAction() if CheckAction in legal else CallAction()
         lo, hi = s.raise_bounds()
-        target = s.pips[a] + cost + round((0.5 if choice == 2 else 1.0) * (pot + cost))
+        scale = PASSIVE_VALUE_SCALE if self.passive_now else 1.0
+        target = s.pips[a] + cost + round((0.5 if choice == 2 else 1.0) * (pot + cost) * scale)
         self.raised = True
         return RaiseAction(max(lo, min(hi, target)))
 

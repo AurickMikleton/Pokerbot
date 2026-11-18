@@ -12,7 +12,7 @@ Ships the frozen 12 → 4 linear baseline (`initial.npz`) and plays the
 highest-probability legal action, with a small postflop raise penalty calibrated
 by duplicate-match testing (the raw policy over-raised). The penalty is skipped
 against opponents whose measured betting frequency is near zero, where value
-betting is better. Weights never
+betting is better; those opponents also face doubled value-bet sizes. Weights never
 change during a game and every process starts from the same checkpoint. An optional `pretrained.pt` residual
 correction can be added by `train.py`; no checkpoint ships because greedy
 validation found the residual underperformed the plain baseline. Offline

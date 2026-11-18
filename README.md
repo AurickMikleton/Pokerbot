@@ -92,8 +92,8 @@ range inference and can overestimate equity against tight aggression.
 
 `frontier` plays the 12 → 4 linear policy greedily (highest-probability legal
 action), applies a small measured penalty to postflop raises (the learned policy
-over-raised) except against opponents that almost never bet, and never updates
-its weights during a game. An optional 12 → 6 → 4
+over-raised) except against opponents that almost never bet, where it also
+doubles its value-bet sizes. It never updates its weights during a game. An optional 12 → 6 → 4
 residual correction (`pretrained.pt`) can be added by offline training; the
 shipped bot has none, because greedy validation found every trained correction
 scored worse than the plain baseline. `frontier_frozen` is the same policy with

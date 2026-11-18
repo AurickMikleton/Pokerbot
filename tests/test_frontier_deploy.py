@@ -73,6 +73,16 @@ def test_passive_opponent_relaxes_raise_penalty():
     assert isinstance(bot.get_action(GAME, facing_bet(), 0), CallAction)
 
 
+def test_passive_opponent_bets_bigger():
+    bot = bot_with([-9, -9, 9, -9])  # half-pot raise class
+    bot.aggressive, bot.observed = 1, 100  # passive opponent
+    passive = bot.get_action(GAME, facing_bet(), 0)
+    bot.aggressive, bot.observed = 40, 100  # aggressive opponent
+    normal = bot.get_action(GAME, facing_bet(), 0)
+    assert isinstance(passive, RaiseAction) and isinstance(normal, RaiseAction)
+    assert passive.amount > normal.amount
+
+
 def test_illegal_branches_fall_back_to_legal_actions():
     bot = bot_with([9, -9, -9, -9])  # wants to fold while checked to
     assert isinstance(bot.get_action(GAME, checked_to(), 0), CheckAction)
