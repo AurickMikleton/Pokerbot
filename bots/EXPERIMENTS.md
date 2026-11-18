@@ -1,0 +1,81 @@
+# Experiment bots
+
+Development artifacts kept for reproducibility. None of these are submission
+candidates: the candidates are `frontier` (PyTorch) and `frontier_numpy`
+(default libraries). Every folder is a complete bot, so it can be evaluated
+directly, e.g.
+
+```sh
+python arena.py --bots exp_bias_m20 monte_carlo rule_book --hands 1000 --repeats 3 --workers 8
+```
+
+Results below are duplicate-seed estimates from the session that produced them
+(1,000–1,500 hands, 3–5 repeats). They are noisy; treat differences below
+~10 bb/100 as unresolved.
+
+## Deployment
+
+| Bot | What it is | Result |
+|---|---|---|
+| `exp_old_frontier` | Original shipped build: sampled actions + residual checkpoint | Lost to `monte_carlo` by −63.8 ± 13.4 bb/100 |
+| `exp_argmax` | Same checkpoint, greedy (argmax) actions | Beat the sampling build by ~+60 bb/100; beat `monte_carlo` by ~+28 |
+| `exp_argmax_lowtemp` | Temperature-8 sampling | Between sampling and greedy |
+| `exp_precise` | Greedy with 1,000 equity samples instead of 160 | +8.6 ± 12.6 (no significant gain) |
+
+## Residual training / distillation
+
+| Bot | What it is | Result |
+|---|---|---|
+| `exp_distill_lin` | Linear policy distilled from the teacher on 56k real-state features | −18.1 ± 19.0 vs `frontier` (worse) |
+| `exp_distill_res` | Residual distilled from the teacher on the same data | Worse than `frontier` by 22.9 ± 16.2 |
+| `exp_ck0000` … `exp_ck0020` | Greedy play of PPO checkpoints from `runs/frontier-v1` | Untrained checkpoint (`ck0000`) was best; trained ones lost |
+| `exp_t0000` … `exp_tbest` | Greedy play of checkpoints from the greedy-validation run | Same conclusion: training degraded greedy play |
+
+## Raise calibration (the shipped fix)
+
+All are relative to greedy actions without calibration.
+
+| Bot | Postflop raise bias | Result |
+|---|---|---|
+| `exp_bias_m025` / `m05` / `m10` / `m15` | −0.25 / −0.5 / −1.0 / −1.5 | Each better than no bias; −1.0…−1.5 still short of optimum |
+| `exp_bias_m20` | −2.0 | **Best balance; shipped as `frontier` (+77.3 ± 4.2 vs the uncalibrated build)** |
+| `exp_bias_m225` / `m25` / `m30` | −2.25 / −2.5 / −3.0 | Within noise of −2.0; −3.0 slightly worse |
+| `exp_bias_m50` / `m100` | −5.0 / −10.0 | Too passive (≈ never raise) |
+| `exp_bias_p05` | +0.5 | Worse (policy already over-raised) |
+| `exp_cond_facing` | −2.5 only when facing a bet | Better than no bias, worse than −2.0 everywhere |
+| `exp_cond_raised` | −2.5 only when re-raising | Small gain over no bias |
+| `exp_cond_facing_plus` | −2.5 facing a bet, +0.5 when checked to | Worse than −2.0 |
+| `exp_eqgate` / `eqgate2` | Gate by equity (<0.5 / >0.6) | Much worse |
+| `exp_adapt` | Bias scaled by observed aggression | Much worse |
+| `exp_river3` | −2 flop/turn, −3 river | Slightly worse than −2 everywhere |
+| `exp_b_flop` / `b_turn` / `b_river` / `b_flopturn` | Penalty on only those streets | All worse; every street needs it |
+| `exp_detect15` / `detect25` | Relax to −0.5 when the opponent rarely bets | Better vs passives, lost the mirror matchup; 4–1 vs 5–0 |
+| `exp_call05` / `fold05` | +0.5 to call / fold postflop | Neutral |
+| `exp_pre_m05` / `pre_p05` | ±0.5 preflop raise bias | Neutral / slightly worse |
+| `exp_pf45` / `pf50` | Fold preflop facing a bet when equity < 0.45/0.50 | Mixed; worse vs `monte_carlo` |
+
+## Bet sizing
+
+| Bot | Sizes (half-pot / pot class) | Result |
+|---|---|---|
+| `exp_size_small`, `exp_bias_m05_small`, `exp_bias_m025_small`, `exp_bias_m10_small`, `exp_smallsize` | 0.33 / 0.75 | Neutral or slightly worse |
+| `exp_bias_m10_fold`, `exp_bias_m10_call` | −1.0 with ±0.5 fold/call | Neutral |
+| `exp_size_large` | 0.75 / 1.5 | Neutral |
+| `exp_size_xl` | 1.0 / 2.0 | Neutral |
+
+## EV / range policy (alternative architecture)
+
+| Bot | What it is | Result |
+|---|---|---|
+| `exp_ev` | Hand-written EV policy: Monte Carlo equity vs narrowing ranges, EV over fold/call/bet sizes, measured fold table | Reconstructed from the session; beat `rule_book`/`calling_station` but lost to `monte_carlo` (≈ −19 bb/100) and to the learned policy |
+| `exp_ev_passive` | `exp_ev` with postflop raises disabled | Worse |
+| `exp_ev_value` | `exp_ev` raising only with strong equity | Worse |
+
+## NumPy deployment
+
+| Bot | What it is | Result |
+|---|---|---|
+| `exp_n_greedy` | `frontier_numpy` with greedy actions, no calibration | Better than sampling |
+| `exp_n_greedy_nolearn` | Same, online SGD disabled | Slightly worse than keeping SGD |
+| `exp_n_greedy_bias` | Greedy + −2.0 postflop, keeps SGD | **Shipped as `frontier_numpy`** (+113.0 ± 10.2 vs the old NumPy bot; parity with `frontier`) |
+| `exp_n_greedy_bias_nolearn` | Same without SGD | Slightly worse |
