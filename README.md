@@ -91,7 +91,8 @@ opponent hands, with a small bounded decision budget. This does not perform
 range inference and can overestimate equity against tight aggression.
 
 `frontier` plays the 12 → 4 linear policy greedily (highest-probability legal
-action) and never updates its weights during a game. An optional 12 → 6 → 4
+action), applies a small measured penalty to postflop raises (the learned policy
+over-raised), and never updates its weights during a game. An optional 12 → 6 → 4
 residual correction (`pretrained.pt`) can be added by offline training; the
 shipped bot has none, because greedy validation found every trained correction
 scored worse than the plain baseline. `frontier_frozen` is the same policy with
@@ -188,13 +189,16 @@ secret; build with `--secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt`
 Allow several gigabytes of free disk for two simultaneous Torch containers,
 especially with Docker's VFS storage driver.
 
-The current `frontier` (greedy linear policy, no residual checkpoint) was
-measured with 1,500-hand duplicate matches over four seeds: **+92.3 ± 19.1 bb/100
-against the previously shipped bot**, +37.1 ± 6.3 against `monte_carlo` (which
-beat the old bot by 108.4 bb/100), +196.8 against `rule_book`, +385.5 against
-`calling_station`, and +58.2 against the sampling `frontier_frozen`. All runs
-valid. Greedy validation also replaced sampled validation in `train.py`; every
-trained correction checkpoint scored below the plain baseline, so none ships.
+The current `frontier` (greedy linear policy, no residual checkpoint, postflop
+raise calibration) was measured across several duplicate-seed sets
+(1,000–1,500 hands, 3–4 seeds each): **+95.1 ± 17.5 bb/100 against the originally
+shipped bot**, +77.3 ± 4.2 against the previous greedy build, +57.5 ± 10.4
+against `monte_carlo` (which beat the original bot by 63.8 bb/100), +126.4
+against `rule_book`, +202.4 against `calling_station`, +92.9 against the sampling
+`frontier_frozen`, and +27.9 against `fold`. All runs valid; the bot went 5–0
+and 6–0 in local round robins. Greedy validation also replaced sampled validation
+in `train.py`; every trained correction checkpoint scored below the plain
+baseline, so none ships.
 
 `results/adaptation_final/` records an older adaptive-residual build, not the
 current `frontier` (which ships frozen) or `frontier_numpy` (linear SGD). It

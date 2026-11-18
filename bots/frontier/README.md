@@ -9,8 +9,9 @@ Unchanged skeleton and house bots credited to DevNet.CSU / MIT Pokerbots.
 Hand evaluator: eval7. Development assistance: OpenAI Codex.
 
 Ships the frozen 12 → 4 linear baseline (`initial.npz`) and plays the
-highest-probability legal action. Weights never change during a game and every
-process starts from the same checkpoint. An optional `pretrained.pt` residual
+highest-probability legal action, with a small postflop raise penalty that was
+calibrated by duplicate-match testing (the raw policy over-raised). Weights never
+change during a game and every process starts from the same checkpoint. An optional `pretrained.pt` residual
 correction can be added by `train.py`; no checkpoint ships because greedy
 validation found the residual underperformed the plain baseline. Offline
 collectors enable exploratory sampling (see docs/pretraining.md).

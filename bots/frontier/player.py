@@ -25,6 +25,10 @@ RESIDUAL_CHECKPOINT = "pretrained.pt"
 # Deployment plays the most likely action; offline collectors flip this on so
 # rollouts explore and the importance ratios stay informative.
 SAMPLE_ACTIONS = False
+# Measured calibration: the learned policy raises too often after the flop.
+# A small logit penalty on both raise actions improved head-to-head results by
+# ~2x the standard error across several seed sets; preflop stealing is unchanged.
+POSTFLOP_RAISE_BIAS = -2.0
 
 
 class ResidualPolicy(torch.nn.Module):
@@ -138,6 +142,9 @@ class Player(Bot):
             ]
         )
         z[~mask] = -1e9
+        if s.street > 0:
+            z[2] += POSTFLOP_RAISE_BIAS
+            z[3] += POSTFLOP_RAISE_BIAS
         if SAMPLE_ACTIONS:
             probs = np.exp(z - z.max())
             probs /= probs.sum()

@@ -1,5 +1,5 @@
 {
-  "unit_tests_passed": 21,
+  "unit_tests_passed": 22,
   "skeleton_integrity": "all 8 exact",
   "smoke_games": 56,
   "smoke_hands": 5600,
@@ -119,17 +119,22 @@
     },
     "notes": "Host timing validation; container gameplay remains unverified. Both official checkers pass."
   },
-  "frontier_greedy": {
-    "matchup": "1500 hands x 4 duplicate seeds (12000 hands per matchup)",
-    "vs_previous_frontier_bb_per_100": 92.26,
-    "vs_previous_frontier_seed_se": 19.13,
-    "vs_monte_carlo_bb_per_100": 37.13,
-    "vs_monte_carlo_seed_se": 6.33,
-    "previous_frontier_vs_monte_carlo_bb_per_100": -108.41,
-    "vs_frontier_frozen_bb_per_100": 58.22,
-    "vs_rule_book_bb_per_100": 196.76,
-    "vs_calling_station_bb_per_100": 385.48,
+  "frontier_calibrated": {
+    "postflop_raise_bias": -2.0,
+    "matchups": "duplicate seeds, 1,000-1,500 hands, 3-5 repeats each",
+    "vs_originally_shipped_frontier_bb_per_100": 95.06,
+    "vs_originally_shipped_frontier_seed_se": 17.5,
+    "vs_previous_greedy_frontier_bb_per_100": 77.3,
+    "vs_previous_greedy_frontier_seed_se": 4.16,
+    "vs_monte_carlo_bb_per_100": 57.51,
+    "vs_monte_carlo_seed_se": 10.4,
+    "original_frontier_vs_monte_carlo_bb_per_100": -63.83,
+    "vs_frontier_frozen_bb_per_100": 92.93,
+    "vs_rule_book_bb_per_100": 126.38,
+    "vs_calling_station_bb_per_100": 202.43,
+    "vs_fold_bb_per_100": 27.91,
+    "round_robin_record": "5-0 at seed ship1, 6-0 at seed final3",
     "all_valid": true,
-    "change": "greedy action selection; residual checkpoint not shipped because greedy validation scored it below the baseline"
+    "note": "greedy actions; trained residual checkpoints scored below the plain baseline and are not shipped"
   }
 }

@@ -33,6 +33,10 @@ def checked_to():
     return RoundState(0, 3, [0, 0], [400, 400], [["As", "Kd"], []], ["2c", "7h", "Qs"], None)
 
 
+def preflop():
+    return RoundState(0, 0, [1, 2], [399, 398], [["As", "Kd"], []], [], None)
+
+
 def bot_with(logits):
     bot = player.Player()
     bot.net = FixedNet(logits)
@@ -52,6 +56,13 @@ def test_deployment_is_greedy():
     action = bot.get_action(GAME, facing_bet(), 0)
     assert isinstance(action, RaiseAction)
     assert facing_bet().raise_bounds()[0] <= action.amount <= facing_bet().raise_bounds()[1]
+
+
+def test_postflop_raise_calibration():
+    # A marginal raise still fires preflop but becomes a call after the flop.
+    bot = bot_with([-9, 0.0, 1.5, -9])
+    assert isinstance(bot.get_action(GAME, preflop(), 0), RaiseAction)
+    assert isinstance(bot.get_action(GAME, facing_bet(), 0), CallAction)
 
 
 def test_illegal_branches_fall_back_to_legal_actions():

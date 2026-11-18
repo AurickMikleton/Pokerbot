@@ -11,3 +11,6 @@ results/**/[0-9]*/[0-9]*/
 # Local build/submission artifacts and stray checkpoints.
 *.zip
 bots/*/checkpoints/
+
+# Local duplicate of the participant guide (tracked under upstream/docs/)
+/Pokerbots_Participant_Guide*.pdf
