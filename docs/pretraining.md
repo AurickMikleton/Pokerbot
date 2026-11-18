@@ -1,8 +1,8 @@
 # Opponent-selected frontier pretraining
 
 `train.py` now plays real engine games against your chosen bots and trains the
-**current 12 → 6 → 4 residual network**. Its frozen linear baseline and existing
-Hessian-based in-game adaptation are preserved. The old synthetic teacher flow
+**current 12 → 6 → 4 residual network**. Its frozen linear baseline is preserved;
+deployed `frontier` no longer adapts in-game. The old synthetic teacher flow
 is available explicitly as `warmstart.py`.
 
 ## Start a run
@@ -79,16 +79,16 @@ across iterations; the JSON stores the numerical score and uncertainty.
 
 The collector's log writes exist **only in temporary/local training bot copies**.
 They are never added to the competition Player or exported submission. The
-export loads a fixed `pretrained.pt` correction once at process startup; normal
-Hessian adaptation then stays in memory for that game and resets on restart.
-Even without a pretrained file, residual initialization is now deterministic
-between games. The baseline `.npz` format and unchanged skeleton are preserved.
+export loads a fixed `pretrained.pt` correction once at process startup and never
+updates it, so every game starts from the same weights. Without a pretrained
+file the zero-initialized residual is exactly the linear baseline. The baseline
+`.npz` format and unchanged skeleton are preserved.
 
 Validation selects the model, so it is not a final unbiased test. After selecting,
 run fresh tournament deal seeds with `arena.py`, including full-length games and
-all house bots. Check adaptive deployment separately: validation deliberately
-isolates pretrained strength by disabling learner adaptation. Training against
-weak opponents can overfit; Monte Carlo remains a useful stronger baseline.
+all house bots. The deployed `frontier` never adapts, so validation and
+deployment see the same policy. Training against weak opponents can overfit;
+Monte Carlo remains a useful stronger baseline.
 No improvement or equilibrium-play guarantee is implied by finishing a run.
 
 ## Use the result

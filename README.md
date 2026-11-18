@@ -8,7 +8,8 @@ claim of tournament-winning strength or guaranteed improvement from learning.
 
 `train.py` now trains the current residual model against selected engine bots,
 with parallel rollouts, PPO updates, validation-based checkpoint selection and
-live telemetry. It preserves the Hessian adaptation added to the frontier.
+live telemetry. The exported bot plays that fixed residual policy; only
+`frontier_numpy` keeps an in-game update rule.
 
 ```sh
 python train.py --opponents calling_station rule_book monte_carlo --iterations 20 --hands 1000 --workers 2 --out runs/frontier-v1
@@ -27,6 +28,8 @@ python3.12 -m venv .venv
 pip install numpy eval7 pytest
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pytest tests -q
+# Optional lint/format pass (not needed to run the bots)
+pip install ruff && ruff check . && ruff format --check .
 # Small health check; does not establish playing strength
 python arena.py --hands 100 --repeats 1 --out results/smoke
 # Actual tournament-length repeated duplicate evaluation
@@ -60,9 +63,9 @@ diagnostic standings; do not use their ranks to select a bot.
 | calling_station | Upstream check/call baseline | stdlib |
 | rule_book | Upstream high-card/pair rules | stdlib |
 | monte_carlo | Upstream equity, pot odds, simple fold-rate exploitation | eval7 |
-| frontier | PyTorch linear policy, equity features, online policy gradient | torch, NumPy, eval7 |
-| frontier_frozen | Identical initialization and sampling; no weight updates | torch, NumPy, eval7 |
-| frontier_numpy | Exported policy with NumPy online gradient updates | NumPy, eval7 |
+| frontier | Pretrained PyTorch residual policy over equity features | torch, NumPy, eval7 |
+| frontier_frozen | Same features and sampling with a linear policy; no weight updates | torch, NumPy, eval7 |
+| frontier_numpy | Exported linear policy with NumPy online gradient updates | NumPy, eval7 |
 
 The public upstream house bots satisfy the request for internet-sourced stronger
 baselines; they are competent educational heuristics, not professional agents.
@@ -85,15 +88,15 @@ clamped to the engine's bounds. Monte Carlo equity samples uniformly random
 opponent hands, with a small bounded decision budget. This does not perform
 range inference and can overestimate equity against tight aggression.
 
-Every new process loads the same weights. During a game it tracks public betting
-pressure and folds to our bets. At hand end, terminal chip reward updates the
-policy with a clipped, running-baseline REINFORCE estimate and a penalty for
-moving away from the initial weights. Updates stop at low clock. There is no
-cross-game persistence or opponent identity database. Resetting is mandatory
-for the duplicate-seat game as well as for a new opponent. Learning is noisy and
-can make play worse; evaluate it against `frontier_frozen` over many seeds.
-NumPy and Torch inference agree initially; their optimizer/regularization details
-are not intended to produce identical adapted trajectories.
+`frontier` adds a pretrained 12 → 6 → 4 residual correction on top of that frozen
+baseline (`pretrained.pt`) and never updates its weights during a game. It tracks
+public betting pressure and folds to our bets as features only. Every process
+starts from the same checkpoint; there is no cross-game persistence or opponent
+identity database. `frontier_frozen` is the same policy without the correction,
+and `frontier_numpy` is the linear policy with small NumPy SGD updates at hand
+end, stopped at low clock. Online learning is noisy and can make play worse;
+evaluate it against the frozen variants over many seeds. A fresh residual without
+a checkpoint is exactly the linear baseline.
 
 ## Rules and submission
 
@@ -102,7 +105,8 @@ contact anyone, or publish code. Key constraints implemented here:
 
 - 400-chip independent hands, 1/2 blinds, 3,000 hands, 180-second clock.
 - No background learning, workers, internet, engine access, or runtime file writes.
-- Learning only inside decision/round callbacks. One numerical-library thread.
+- Learning only inside decision/round callbacks (`frontier_numpy`). One
+  numerical-library thread.
 - Each game starts fresh. Runtime notes and learned weights stay in RAM.
 - Unchanged `skeleton/`, top-level `player.py`, tiny shipped weight files.
 
@@ -158,9 +162,10 @@ upstream redistribution rights before publishing the bundled snapshot publicly.
 
 ## Validation notes for this workspace
 
-The original five local tests passed, including backend parity, fresh-game reset, legal actions,
-NumPy learning, and ranking. Both official 100-hand self-checks pass; only the
-Torch deployment requests the expected extra-library approval.
+The local suite passes (`pytest`), covering baseline parity, fresh-game reset,
+legal actions, NumPy learning, ranking, pretraining, and clock behaviour. Both
+official 100-hand self-checks pass; only the Torch deployment requests the
+expected extra-library approval.
 
 `results/smoke/` is a completed eight-bot, 56-game, 100-hands-per-game health
 sweep with no reported game failures after the naive callback fix. It was run
@@ -177,12 +182,12 @@ secret; build with `--secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt`
 Allow several gigabytes of free disk for two simultaneous Torch containers,
 especially with Docker's VFS storage driver.
 
-The final `results/adaptation_final/` run uses the finished masked-policy updates
-and three common evaluation seeds: six 3,000-hand games, 18,000 hands in total,
-all valid. Adaptive Torch scored -4,430 chips against frozen Torch, averaging
--12.31 bb/100 with 13.38 bb/100 standard error across the three duplicate seeds.
-This sample does not establish a benefit from online learning. Keep the frozen
-variant as a benchmark; do not assume the adaptive variant is strongest.
+`results/adaptation_final/` records an older adaptive-residual build, not the
+current `frontier` (which ships frozen) or `frontier_numpy` (linear SGD). It
+completed six 3,000-hand games (18,000 hands, all valid); the adaptive build
+scored -4,430 chips against frozen Torch, -12.31 bb/100 with 13.38 bb/100
+standard error over three duplicate seeds. That sample does not establish a
+benefit from online learning; keep a frozen variant as the benchmark.
 
 
 ## Parallel testing and clock controls
@@ -226,7 +231,8 @@ The three frontier variants use the same new `clock_budget.py` controls:
 - Allocate callback time from the remaining hands, capped at a 25 ms target.
 - Stop equity sampling at its deadline; there is no forced minimum sample count
   that overrides the deadline.
-- Skip learning when time is tight, and cap each learning batch at eight decisions.
+- `frontier_numpy` skips learning when time is tight and caps each learning
+  batch at eight decisions.
 - Track elapsed callback time locally so a stale server-clock message cannot
   accidentally replenish the budget. No timer threads or background computation.
 
@@ -240,12 +246,12 @@ No GPU mode is used for evaluation: eval7's card evaluator runs on the CPU, and
 this policy's 12-by-4 matrix is too small to justify individual GPU transfers.
 Parallel independent CPU games are the acceleration implemented here.
 
-The supplied five-seed results show Monte Carlo beating both frontier variants.
+The supplied five-seed results show Monte Carlo beating the frontier variants.
 These clock/testing changes do not claim to fix playing strength. Keep the
 Monte Carlo baseline in the suite and evaluate strategy changes separately.
 
 
-Latest verification: ten tests passed; both official self-checks passed. The
+Latest verification: `pytest` passes; both official self-checks passed. The
 `parallel_clock_validation` run completed six 3,000-hand games at two workers,
 with no illegal actions, connection failures, crashes, or timeouts. Maximum
 adaptive-frontier clock use was 13.069/180 seconds, its maximum observed response

@@ -1,0 +1,33 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Upstream house bots, submission skeletons and local run output stay verbatim.
+extend-exclude = [
+    "upstream",
+    "bots/calling_station",
+    "bots/fold",
+    "bots/monte_carlo",
+    "bots/random",
+    "bots/rule_book",
+    "bots/*/skeleton",
+    ".venv",
+    "runs",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["arena", "clock_budget", "player", "policy", "pretraining", "skeleton"]
+
+[tool.ruff.lint.per-file-ignores]
+# Bot players set thread limits before importing the numerical libraries.
+"bots/*/player.py" = ["E402"]
+# Harness scripts and tests extend sys.path before importing local modules.
+"arena.py" = ["E402"]
+"pretraining.py" = ["E402"]
+"warmstart.py" = ["E402"]
+"tests/*.py" = ["E402"]

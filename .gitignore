@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 *.pyc
 runs/
+
+# Generated arena logs; keep the summary JSON/CSV files.
+results/*_vs_*/
+results/**/[0-9]*/[0-9]*/
+
+# Local build/submission artifacts and stray checkpoints.
+*.zip
+bots/*/checkpoints/
