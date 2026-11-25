@@ -1,51 +1,51 @@
 [
   {
     "a": "frontier",
-    "b": "monte_carlo",
+    "b": "calling_station",
     "repeat": 0,
     "seed": "d3a384e52d9ec45659ccb5f3964fcf0b6a84c2d1c0a48888d9f87d02534cc1a2",
-    "net_a": -9843,
-    "bb_per_100": -82.025,
+    "net_a": 179762,
+    "bb_per_100": 1498.0166666666667,
     "valid": true,
     "errors": []
   },
   {
     "a": "frontier",
-    "b": "monte_carlo",
+    "b": "calling_station",
     "repeat": 1,
     "seed": "3de6fb1f48b93ffc362228a7f35c606bc46e4834cf6f42a49d9b9ffe1025cecc",
-    "net_a": -11951,
-    "bb_per_100": -99.59166666666667,
+    "net_a": 172900,
+    "bb_per_100": 1440.8333333333333,
     "valid": true,
     "errors": []
   },
   {
     "a": "frontier",
-    "b": "monte_carlo",
+    "b": "calling_station",
     "repeat": 2,
     "seed": "30316a713753d64502562dc248e16da926fc98b0165af35d49609df3e6d352d6",
-    "net_a": -15525,
-    "bb_per_100": -129.375,
+    "net_a": 178162,
+    "bb_per_100": 1484.6833333333332,
     "valid": true,
     "errors": []
   },
   {
     "a": "frontier",
-    "b": "monte_carlo",
+    "b": "calling_station",
     "repeat": 3,
     "seed": "40d3737aa6d72ab6dd876397cd2043197b7f313f4edf02164303d00dd1c4d064",
-    "net_a": -9401,
-    "bb_per_100": -78.34166666666667,
+    "net_a": 174132,
+    "bb_per_100": 1451.1,
     "valid": true,
     "errors": []
   },
   {
     "a": "frontier",
-    "b": "monte_carlo",
+    "b": "calling_station",
     "repeat": 4,
     "seed": "9d05046bdcffd72639497db37c46f393d264fb40dc23db78e5cc30055446b8b2",
-    "net_a": -10962,
-    "bb_per_100": -91.35,
+    "net_a": 184820,
+    "bb_per_100": 1540.1666666666667,
     "valid": true,
     "errors": []
   }

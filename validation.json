@@ -194,5 +194,21 @@
       405.7
     ],
     "all_valid": true
+  },
+  "frontier_midrange_branch": {
+    "trigger": "fold rate < 0.60, bet rate > 0.22, at least 80 decisions and 15 bets seen",
+    "bias": -0.5,
+    "vs_rule_book_bb_per_100": 186.8,
+    "vs_rule_book_seed_se": 17.4,
+    "previous_vs_rule_book_bb_per_100": 150.2,
+    "vs_monte_carlo_bb_per_100": 76.5,
+    "previous_vs_monte_carlo_bb_per_100": 82.0,
+    "vs_mc_tight3_bb_per_100": -10.8,
+    "previous_vs_mc_tight3_bb_per_100": -11.0,
+    "head_to_head_vs_previous_bb_per_100": 3.4,
+    "head_to_head_seed_se": 2.4,
+    "hands": "1500 x 4 duplicate seeds",
+    "all_valid": true,
+    "note": "consistent +31..+43 vs rule_book across three seed sets; no measurable cost elsewhere"
   }
 }

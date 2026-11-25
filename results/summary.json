@@ -5,36 +5,36 @@
   "workers": 23,
   "clock_limit": 180.0,
   "decision_timeout": 10.0,
-  "wall_seconds": 31.225312066999322,
+  "wall_seconds": 12.782313159994374,
   "all_valid": true,
   "clock_stats": {
     "frontier": {
-      "max_clock_used": 4.028,
-      "min_clock_remaining": 175.972,
-      "max_response_seconds": 0.00240418500470696,
-      "max_startup_seconds": 0.723586043000978
+      "max_clock_used": 4.493,
+      "min_clock_remaining": 175.507,
+      "max_response_seconds": 0.0023053870027069934,
+      "max_startup_seconds": 0.8152379510065657
     },
-    "monte_carlo": {
-      "max_clock_used": 10.37,
-      "min_clock_remaining": 169.63,
-      "max_response_seconds": 0.002592983000795357,
-      "max_startup_seconds": 0.05181504800566472
+    "calling_station": {
+      "max_clock_used": 0.539,
+      "min_clock_remaining": 179.461,
+      "max_response_seconds": 0.003099158995610196,
+      "max_startup_seconds": 0.025718077005876694
     }
   },
   "standings": [
     {
-      "bot": "monte_carlo",
+      "bot": "frontier",
       "wins": 1,
       "losses": 0,
       "ties": 0,
-      "net": 57682
+      "net": 889776
     },
     {
-      "bot": "frontier",
+      "bot": "calling_station",
       "wins": 0,
       "losses": 1,
       "ties": 0,
-      "net": -57682
+      "net": -889776
     }
   ]
 }

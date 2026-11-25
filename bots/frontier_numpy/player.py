@@ -34,6 +34,11 @@ ULTRA_BET_RATE = 0.10
 ULTRA_RAISE_BIAS = 3.0
 ULTRA_PREFLOP_BIAS = 1.0
 ULTRA_EQUITY_DISCOUNT = 0.70
+# Fit-or-fold opponents (fold ~55%, bet ~25%) reward more aggression than
+# the defensive calibration; stations and ultra-tight bots are excluded.
+MID_FOLD_RATE = 0.60
+MID_BET_RATE = 0.22
+MID_BIAS = -0.5
 # Value-bet bigger when the opponent does not fold: 2x the normal sizes.
 PASSIVE_VALUE_SCALE = 2.0
 
@@ -157,6 +162,14 @@ class Player(Bot):
                 bias = 0.0
             elif cost <= 0 and ultra:
                 bias = ULTRA_RAISE_BIAS
+            elif (
+                not ultra
+                and self.observed > 80
+                and self.bet_count > 15
+                and self.fold_count / self.bet_count < MID_FOLD_RATE
+                and self.aggressive / max(1.0, self.observed) > MID_BET_RATE
+            ):
+                bias = MID_BIAS
             else:
                 bias = POSTFLOP_RAISE_BIAS
             z[2] += bias

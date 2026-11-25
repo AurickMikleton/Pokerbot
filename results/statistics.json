@@ -1,9 +1,9 @@
 [
   {
     "a": "frontier",
-    "b": "monte_carlo",
+    "b": "calling_station",
     "valid_seeds": 5,
-    "mean_bb_per_100": -96.13666666666667,
-    "seed_standard_error": 9.097904062658241
+    "mean_bb_per_100": 1482.96,
+    "seed_standard_error": 17.736954987320207
   }
 ]

@@ -219,10 +219,14 @@ Every opponent lost to `frontier` except one class:
 - The shipped bot now has an **ultra-tight regime** (fold rate > 0.78 and bet
   rate < 0.10): steal/bluff when checked to, and discount equity by 0.70 when
   facing their bets. The station branch additionally requires a low fold rate.
-- Result: `frontier` vs `mc_tight3` is now **−8…−18 bb/100** (down from
-  53–83; a small residual edge within a few standard errors of parity), with no
-  measurable change vs `monte_carlo` (+63…+81), `rule_book`, `calling_station`
-  or `fold`.
+- Result: `frontier` vs `mc_tight3` is now **−2…−12 bb/100** (down from
+  53–83; within a few standard errors of parity), with no measurable change vs
+  `monte_carlo` (+63…+81), `calling_station` or `fold`.
+
+A fourth branch targets **fit-or-fold opponents** (fold rate < 0.60, bet rate
+> 0.22, after at least 80 decisions): the postflop penalty relaxes to −0.5.
+This is worth **+31…+43 bb/100 vs `rule_book`** and is neutral elsewhere
+(±5 vs `monte_carlo`, unchanged vs the tight bots).
 
 ## 8. Limitations and next steps
 

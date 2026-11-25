@@ -101,6 +101,15 @@ def test_ultra_tight_opponent_gets_attacked():
     assert isinstance(fresh.get_action(GAME, checked_to(), 0), CheckAction)
 
 
+def test_midrange_opponent_gets_more_aggression():
+    bot = bot_with([-9, 0.0, 1.0, -9])
+    bot.fold_count, bot.bet_count = 10, 20  # folds ~50%
+    bot.aggressive, bot.observed = 25, 100  # bets ~25%
+    assert isinstance(bot.get_action(GAME, checked_to(), 0), RaiseAction)
+    fresh = bot_with([-9, 0.0, 1.0, -9])
+    assert isinstance(fresh.get_action(GAME, checked_to(), 0), CheckAction)
+
+
 def test_illegal_branches_fall_back_to_legal_actions():
     bot = bot_with([9, -9, -9, -9])  # wants to fold while checked to
     assert isinstance(bot.get_action(GAME, checked_to(), 0), CheckAction)
