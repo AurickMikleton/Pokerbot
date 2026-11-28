@@ -1,0 +1,254 @@
+[
+  {
+    "a": "frontier_preflop",
+    "b": "frontier",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -5.433333333333333,
+    "seed_standard_error": 11.732455380663472
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "frontier_numpy",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -0.016666666666666774,
+    "seed_standard_error": 2.5911709064951056
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "monte_carlo",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 34.7875,
+    "seed_standard_error": 17.70998407338724
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "rule_book",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 176.04583333333332,
+    "seed_standard_error": 9.180493044836766
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "calling_station",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 1854.1708333333333,
+    "seed_standard_error": 89.89038911028338
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "mc_tight3",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 13.0125,
+    "seed_standard_error": 2.9246428636039696
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 3.3791666666666673,
+    "seed_standard_error": 4.799775144231778
+  },
+  {
+    "a": "frontier_preflop",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 33.083333333333336,
+    "seed_standard_error": 13.190502335083826
+  },
+  {
+    "a": "frontier",
+    "b": "frontier_numpy",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 6.804166666666667,
+    "seed_standard_error": 2.680367365299571
+  },
+  {
+    "a": "frontier",
+    "b": "monte_carlo",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 80.90833333333333,
+    "seed_standard_error": 14.363731493153418
+  },
+  {
+    "a": "frontier",
+    "b": "rule_book",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 181.75416666666666,
+    "seed_standard_error": 27.114872554696014
+  },
+  {
+    "a": "frontier",
+    "b": "calling_station",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 1468.3333333333333,
+    "seed_standard_error": 89.4273722492583
+  },
+  {
+    "a": "frontier",
+    "b": "mc_tight3",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -6.666666666666667,
+    "seed_standard_error": 1.4500159641522214
+  },
+  {
+    "a": "frontier",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 1.2708333333333335,
+    "seed_standard_error": 3.5892417374704646
+  },
+  {
+    "a": "frontier",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 36.74583333333334,
+    "seed_standard_error": 9.273110207296508
+  },
+  {
+    "a": "frontier_numpy",
+    "b": "monte_carlo",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 85.12916666666666,
+    "seed_standard_error": 14.792525601039449
+  },
+  {
+    "a": "frontier_numpy",
+    "b": "rule_book",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 180.75416666666666,
+    "seed_standard_error": 25.871239550505305
+  },
+  {
+    "a": "frontier_numpy",
+    "b": "calling_station",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 1590.4333333333334,
+    "seed_standard_error": 99.11353735508101
+  },
+  {
+    "a": "frontier_numpy",
+    "b": "mc_tight3",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -5.95,
+    "seed_standard_error": 6.994624258565897
+  },
+  {
+    "a": "frontier_numpy",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 0.5749999999999997,
+    "seed_standard_error": 6.183316486949199
+  },
+  {
+    "a": "frontier_numpy",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 20.483333333333334,
+    "seed_standard_error": 5.892882555661092
+  },
+  {
+    "a": "monte_carlo",
+    "b": "rule_book",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 164.6375,
+    "seed_standard_error": 45.853496764251894
+  },
+  {
+    "a": "monte_carlo",
+    "b": "calling_station",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 332.8041666666667,
+    "seed_standard_error": 18.053629437861787
+  },
+  {
+    "a": "monte_carlo",
+    "b": "mc_tight3",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -79.28333333333333,
+    "seed_standard_error": 10.18904186241641
+  },
+  {
+    "a": "monte_carlo",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -74.77916666666667,
+    "seed_standard_error": 22.11286743617842
+  },
+  {
+    "a": "monte_carlo",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -0.9791666666666662,
+    "seed_standard_error": 10.963802764771666
+  },
+  {
+    "a": "rule_book",
+    "b": "calling_station",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 265.5541666666667,
+    "seed_standard_error": 9.881760168501248
+  },
+  {
+    "a": "rule_book",
+    "b": "mc_tight3",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -83.98333333333332,
+    "seed_standard_error": 13.843955092118456
+  },
+  {
+    "a": "rule_book",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -187.4125,
+    "seed_standard_error": 25.825132546897315
+  },
+  {
+    "a": "rule_book",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -97.49583333333334,
+    "seed_standard_error": 15.033942114736881
+  },
+  {
+    "a": "calling_station",
+    "b": "mc_tight3",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -76.5125,
+    "seed_standard_error": 4.662038255360464
+  },
+  {
+    "a": "calling_station",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -1453.6625,
+    "seed_standard_error": 71.39600192892586
+  },
+  {
+    "a": "calling_station",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": -1484.0625,
+    "seed_standard_error": 66.55281541440097
+  },
+  {
+    "a": "mc_tight3",
+    "b": "exp_rng_gated2",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 3.25,
+    "seed_standard_error": 4.911857346523063
+  },
+  {
+    "a": "mc_tight3",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 19.366666666666667,
+    "seed_standard_error": 9.957732431893579
+  },
+  {
+    "a": "exp_rng_gated2",
+    "b": "frontier_frozen",
+    "valid_seeds": 4,
+    "mean_bb_per_100": 19.270833333333332,
+    "seed_standard_error": 13.652469548346135
+  }
+]

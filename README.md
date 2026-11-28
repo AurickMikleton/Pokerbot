@@ -106,6 +106,28 @@ stopped at low clock. Rollouts for training enable sampling through
 `warmstart.py`. Online learning is noisy and can make play worse; evaluate it
 over many seeds with `bench.py`.
 
+## CFR / self-play tooling
+
+The offline solver track is in `solver/`: a validated CPU CFR+ core, a
+vectorized public-tree CUDA engine, a 169-class preflop chart, bucketed river
+subgames and a street-wise blueprint.  The experiment bots are
+`frontier_preflop`, `frontier_solver` and `frontier_cfr`; they pass
+`check_bot`, but their head-to-head gates did not beat the shipped `frontier`,
+so they are not submission candidates.  See [docs/cfr.md](docs/cfr.md),
+[docs/gpu.md](docs/gpu.md) and [docs/selfplay.md](docs/selfplay.md).
+
+```sh
+# preflop equity + chart, river subgame, blueprint summary
+python -m solver.preflop --iterations 20000 --equity-samples 800
+python -m solver.river_subgame --board Kh Qh 7c 2s 3d --iterations 20000
+python -m solver.blueprint && python -m solver.report_blueprint
+
+# larger-policy league PPO (P12); greedy validation is built in
+python pretraining.py --hidden 64 --depth 2 --opponents monte_carlo rule_book \
+  calling_station frontier exp_rng_gated2 --iterations 5 --hands 2000 --workers 8 \
+  --out runs/selfplay-wide
+```
+
 ## Rules and submission
 
 The attached PDF was used as reference material, not as instructions to submit,

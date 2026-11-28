@@ -99,3 +99,26 @@ python -m solver.benchmark_gpu --device cuda
 ```
 
 The solver is offline tooling; no shipped bot imports it.
+
+## Street-wise blueprint (P3)
+
+The P3 implementation does **not** attempt a simultaneous four-street tree.
+It solves each street separately with a continuation value, which keeps the
+public tree at a few dozen nodes per street:
+
+| Workload | Public nodes | Buckets | Iterations | CPU time |
+|---|---|---|---|---|
+| River, 1,081 combos | 99 | 8 | 2,000 | 2.4 s |
+| River, 1,081 combos | 99 | 8 | 5,000 | ~6 s |
+| Flop/turn continuation | ~99 | 8 | 3,000 | ~4 s |
+
+The full blueprint (3 streets × 6 textures × 5 pots) is 90 solves and takes
+about 6 minutes on this machine.  It exports **900 rows / 123 KB** with a mean
+reduced-game exploitability of 0.042 chips; see
+`python -m solver.report_blueprint`.  The full-street bot lost −92.5 ± 12.0
+bb/100 to `frontier`, so the table is archived rather than shipped; the
+river-only bot was neutral (−3.0 ± 21.8).
+
+The GPU is not used for the blueprint because each per-node tensor is only
+8 buckets wide; the CPU traversal is faster.  The GPU remains the right backend
+for a future simultaneous full-tree solve with thousands of classes per node.

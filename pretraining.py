@@ -30,6 +30,43 @@ sys.path.insert(0, str(FRONTIER))
 import arena  # Adds harness-only turnaround timing to the unmodified engine.
 from player import ResidualPolicy
 
+
+class WiderResidualPolicy(ResidualPolicy):
+    """The same linear baseline with a configurable 12 -> hidden -> ... -> 4 MLP."""
+
+    def __init__(self, initial_path, hidden=64, depth=2):
+        super().__init__(initial_path)
+        layers = []
+        width = 12
+        for _ in range(depth):
+            layers += [torch.nn.Linear(width, hidden), torch.nn.ReLU()]
+            width = hidden
+        layers += [torch.nn.Linear(width, 4)]
+        self.correction = torch.nn.Sequential(*layers)
+        with torch.no_grad():
+            self.correction[-1].weight.zero_()
+            self.correction[-1].bias.zero_()
+
+
+MODEL_PATCH = """
+        # Larger PPO correction selected by pretraining.py.
+        if (root / "model.json").is_file():
+            import json as _json
+            _config = _json.loads((root / "model.json").read_text())
+            _hidden = int(_config.get("hidden", 64))
+            _depth = int(_config.get("depth", 2))
+            _layers = []
+            _width = 12
+            for _ in range(_depth):
+                _layers += [torch.nn.Linear(_width, _hidden), torch.nn.ReLU()]
+                _width = _hidden
+            _layers += [torch.nn.Linear(_width, 4)]
+            self.net.correction = torch.nn.Sequential(*_layers)
+            with torch.no_grad():
+                self.net.correction[-1].weight.zero_()
+                self.net.correction[-1].bias.zero_()
+"""
+
 COLLECTOR = """import json
 from pathlib import Path
 import player_base as base
@@ -103,13 +140,22 @@ def snapshot_hash(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def stage_bot(folder, checkpoint, baseline, action_seed, log_every_hands, collect):
+def stage_bot(
+    folder, checkpoint, baseline, action_seed, log_every_hands, collect, hidden=0, depth=2
+):
     """Copy the frontier bot; training copies also install the trajectory collector."""
     shutil.copytree(
         FRONTIER, folder, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "pretrained.pt")
     )
     shutil.copy2(baseline, folder / "initial.npz")
     shutil.copy2(checkpoint, folder / "pretrained.pt")
+    if hidden:
+        save_json(folder / "model.json", dict(hidden=int(hidden), depth=int(depth)))
+        player_path = folder / "player.py"
+        text = player_path.read_text()
+        marker = 'self.net = ResidualPolicy(root / "initial.npz")'
+        if marker in text:
+            player_path.write_text(text.replace(marker, marker + MODEL_PATCH, 1))
     if not collect:
         return  # validation runs the exact greedy deployment policy
     (folder / "player.py").rename(folder / "player_base.py")
@@ -133,6 +179,8 @@ def rollout(job):
             job["action_seed"] + seat,
             job["log_every_hands"],
             job["collect"],
+            job.get("hidden", 0),
+            job.get("depth", 2),
         )
         players = [("learner", str(bot)), (job["opponent"], str(ROOT / "bots" / job["opponent"]))]
         if seat:
@@ -213,6 +261,8 @@ def collect(args, checkpoint, phase, iteration, opponents, hands, blocks):
                     / f"{iteration:04d}"
                     / opponent
                     / str(block),
+                    hidden=getattr(args, "hidden", 0),
+                    depth=getattr(args, "depth", 2),
                 )
             )
     outcomes, records = [], []
@@ -449,7 +499,7 @@ def render_report(out, history, progress=None):
     (out / "report.html").write_text(document)
 
 
-def export_bot(out, checkpoint, source_baseline, chosen):
+def export_bot(out, checkpoint, source_baseline, chosen, model_config=None):
     target = out / "export/frontier"
     shutil.copytree(
         FRONTIER,
@@ -459,6 +509,13 @@ def export_bot(out, checkpoint, source_baseline, chosen):
     )
     shutil.copy2(checkpoint, target / "pretrained.pt")
     shutil.copy2(source_baseline, target / "initial.npz")
+    if model_config:
+        save_json(target / "model.json", model_config)
+        player_path = target / "player.py"
+        text = player_path.read_text()
+        marker = 'self.net = ResidualPolicy(root / "initial.npz")'
+        if marker in text:
+            player_path.write_text(text.replace(marker, marker + MODEL_PATCH, 1))
     save_json(target / "pretraining.json", chosen)
     with (target / "README.md").open("a") as f:
         f.write(
@@ -495,6 +552,15 @@ def main(argv=None):
     parser.add_argument("--anchor-kl", type=float, default=0.02)
     parser.add_argument("--device", choices=["cpu", "cuda", "auto"], default="cpu")
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument(
+        "--hidden",
+        type=int,
+        default=0,
+        help="Use a larger residual MLP (e.g. 64); 0 keeps the shipped 6-unit correction",
+    )
+    parser.add_argument(
+        "--depth", type=int, default=2, help="Hidden layers in the larger residual MLP"
+    )
     parser.add_argument(
         "--initial-checkpoint", type=Path, help="Optional correction-only .pt warm start"
     )
@@ -560,7 +626,11 @@ def main(argv=None):
         torch.cuda.manual_seed_all(args.seed)
     baseline = args.out / "baseline.npz"
     shutil.copy2(FRONTIER / "initial.npz", baseline)
-    model = ResidualPolicy(baseline).to(args.device)
+    model = (
+        WiderResidualPolicy(baseline, hidden=args.hidden, depth=args.depth).to(args.device)
+        if args.hidden > 0
+        else ResidualPolicy(baseline).to(args.device)
+    )
     # Start from the currently deployed correction if one exists, or an explicit input.
     initial = args.initial_checkpoint or (
         FRONTIER / "pretrained.pt" if (FRONTIER / "pretrained.pt").is_file() else None
@@ -664,7 +734,13 @@ def main(argv=None):
             validation_opponents=args.eval_opponents,
             adaptation_during_validation=False,
         )
-        target = export_bot(args.out, best_checkpoint, baseline, chosen)
+        target = export_bot(
+            args.out,
+            best_checkpoint,
+            baseline,
+            chosen,
+            model_config=dict(hidden=args.hidden, depth=args.depth) if args.hidden > 0 else None,
+        )
         save_json(
             args.out / "summary.json",
             dict(

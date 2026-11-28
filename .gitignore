@@ -14,3 +14,10 @@ bots/*/checkpoints/
 
 # Local duplicate of the participant guide (tracked under upstream/docs/)
 /Pokerbots_Participant_Guide*.pdf
+
+# Offline solver caches; rebuild with solver.preflop / solver.blueprint.
+solver/data/buckets/
+solver/data/river/
+results/preflop-1500x4/*_vs_*/
+results/p4-1500x4/*_vs_*/
+results/cfr-probe-final/*_vs_*/

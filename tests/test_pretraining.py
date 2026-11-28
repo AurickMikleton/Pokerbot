@@ -131,3 +131,27 @@ def test_deployed_checkpoint_loads_and_resets_between_games(tmp_path):
     second = module.Player()
     torch.testing.assert_close(second.net.correction[-1].bias, model.correction[-1].bias)
     assert not torch.equal(first.net.correction[-1].bias, second.net.correction[-1].bias)
+
+
+def test_wider_policy_exports_a_loadable_architecture(tmp_path):
+    import importlib.util
+
+    model = pt.WiderResidualPolicy(pt.FRONTIER / "initial.npz", hidden=64, depth=2)
+    with torch.no_grad():
+        model.correction[-1].bias.fill_(0.05)
+    checkpoint = tmp_path / "wide.pt"
+    pt.save_correction(model, checkpoint)
+    target = pt.export_bot(
+        tmp_path,
+        checkpoint,
+        pt.FRONTIER / "initial.npz",
+        dict(iteration=1),
+        model_config=dict(hidden=64, depth=2),
+    )
+    assert (target / "model.json").is_file()
+    spec = importlib.util.spec_from_file_location("exported_wide", target / "player.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    bot = module.Player()
+    assert bot.net.correction[0].out_features == 64
+    torch.testing.assert_close(bot.net.correction[-1].bias, model.correction[-1].bias)

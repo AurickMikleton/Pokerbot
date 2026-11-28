@@ -402,5 +402,139 @@
     },
     "best_range_variant": "bots/exp_rng_gated2 (+10.7 +/- 5.6 vs pre-range, house bots at parity)",
     "conclusion": "range-aware equity as a blend is the promising part; retraining the linear layer with it does not improve play"
+  },
+  "cfr_experiments": {
+    "p1_preflop_chart": {
+      "bot": "frontier_preflop",
+      "snapshot": "1,500-hand duplicate matches x 4 seeds (seed bench), all valid",
+      "results_bb_per_100": {
+        "frontier": [
+          -5.4,
+          11.7
+        ],
+        "frontier_numpy": [
+          -0.0,
+          2.6
+        ],
+        "frontier_frozen": [
+          33.1,
+          13.2
+        ],
+        "monte_carlo": [
+          34.8,
+          17.7
+        ],
+        "rule_book": [
+          176.0,
+          9.2
+        ],
+        "calling_station": [
+          1854.2,
+          89.9
+        ],
+        "mc_tight3": [
+          13.0,
+          2.9
+        ],
+        "exp_rng_gated2": [
+          3.4,
+          4.8
+        ]
+      },
+      "greedy_variant_vs_frontier": [
+        -1.15,
+        3.86
+      ],
+      "premium_raise_variant_vs_frontier": [
+        5.04,
+        11.29
+      ],
+      "clock": {
+        "max_clock_used": 2.284,
+        "max_response_seconds": 0.0079,
+        "max_startup_seconds": 0.999
+      },
+      "verdict": "gate not met vs frontier; archived as an experiment"
+    },
+    "p2_river_subgame": {
+      "solver": "solver/river_subgame.py (8 buckets, CFR+)",
+      "boards": {
+        "KhQh7c2s3d": {
+          "exploitability": 0.0444,
+          "advantage_bb_per_100": 171.4
+        },
+        "AhAd7c2s3d": {
+          "exploitability": 0.0446,
+          "advantage_bb_per_100": 282.0
+        }
+      },
+      "frontier_solver_vs_frontier": [
+        -13.8,
+        5.2
+      ],
+      "frontier_solver_vs_monte_carlo": [
+        16.1,
+        7.9
+      ],
+      "frontier_solver_vs_rule_book": [
+        189.2,
+        44.4
+      ],
+      "verdict": "covered-spot check passed; full-game river-only integration loses to frontier"
+    },
+    "p3_blueprint": {
+      "entries": 900,
+      "table_bytes": 123000,
+      "mean_exploitability": 0.0416,
+      "max_exploitability": 0.0811,
+      "build_seconds": 390,
+      "verdict": "size/lookup/convergence pass; held-out win failed"
+    },
+    "p4_bots": {
+      "frontier_cfr_vs_frontier": [
+        -92.5,
+        12.0
+      ],
+      "frontier_solver_vs_frontier": [
+        -13.8,
+        5.2
+      ],
+      "clock": {
+        "frontier_cfr": {
+          "max_clock_used": 0.401,
+          "max_response_seconds": 0.002,
+          "max_startup_seconds": 0.714
+        },
+        "frontier_solver": {
+          "max_clock_used": 2.481,
+          "max_response_seconds": 0.0045,
+          "max_startup_seconds": 0.726
+        }
+      },
+      "check_bot": "PASS for both bots",
+      "verdict": "rules/clock pass; head-to-head fails; keep shipped frontier"
+    }
+  },
+  "selfplay_pilot": {
+    "snapshot": "5 iterations, 100k training hands, 80k validation hands, 64->64 residual, 8 workers",
+    "wall_seconds": 191.7,
+    "validation_mean_bb_per_100": [
+      53.9,
+      43.4,
+      53.5,
+      50.7,
+      66.6,
+      60.1
+    ],
+    "validation_vs_frontier_bb_per_100": [
+      5.2,
+      -23.2,
+      -4.1,
+      -21.2,
+      -3.1,
+      -4.6
+    ],
+    "selected_iteration": 4,
+    "verdict": "mean improves on house bots; no head-to-head gain vs frontier; closed as not planned"
   }
 }

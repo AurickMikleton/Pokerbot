@@ -343,3 +343,50 @@ retained as a candidate; the shipped bots stay on the pre-range build.
   precomputed CFR-style blueprint or self-play training with a strength-based
   (greedy) objective, plus richer features (range-aware equity, SPR, board
   texture).
+
+## 5. CFR / self-play experiments (November 2026)
+
+The CFR track built an offline solver toolkit and three experiment bots.  None
+replaced the shipped `frontier`; the detailed design and gates are in
+[docs/cfr.md](cfr.md).
+
+### 5.1 P1 preflop chart (`frontier_preflop`)
+
+169-class CFR+ chart with a flop continuation value.  1,500-hand duplicate
+matches × 4 seeds, positive = the chart wins:
+
+| Opponent | bb/100 | SE |
+|---|---:|---:|
+| `frontier` | **−5.4** | 11.7 |
+| `frontier_numpy` | −0.0 | 2.6 |
+| `frontier_frozen` | +33.1 | 13.2 |
+| `monte_carlo` | +34.8 | 17.7 |
+| `rule_book` | +176.0 | 9.2 |
+| `calling_station` | +1854.2 | 89.9 |
+| `mc_tight3` | +13.0 | 2.9 |
+| `exp_rng_gated2` | +3.4 | 4.8 |
+
+Greedy deployment: −1.1 ± 3.9 vs `frontier`; premium-hand raise calibration:
++5.0 ± 11.3 (1,000 × 4).  The +10 bb/100 gate was not met.  Clock: 2.28 s of
+180 s, 7.9 ms max response.
+
+### 5.2 P2 river subgames (`frontier_solver`)
+
+Bucketed river CFR+ (8 buckets) reached 0.044–0.045 chips exploitability and
++171 to +282 bb/100 against a bucket-level reconstruction of the frontier
+policy on the sampled boards.  The river-only full-game bot lost
+**−13.8 ± 5.2** to `frontier` in the 1,500 × 4 confirmation; the 300 × 2 probe
+had looked neutral (−3.0 ± 21.8).
+
+### 5.3 P3/P4 street-wise blueprint (`frontier_cfr`)
+
+900-row / 123 KB table with 0.042-chip mean reduced-game exploitability.
+The all-street bot lost **−92.5 ± 12.0** to `frontier`, so the full blueprint is
+archived.  Both `frontier_cfr` and `frontier_solver` pass `check_bot` and are
+clock-safe (0.4–0.6 s of 180 s, <4 ms response).
+
+### 5.4 Self-play pilot (#12)
+
+A larger 12 → 64 → 64 → 4 residual and league PPO path are implemented in
+`pretraining.py`; see [docs/selfplay.md](selfplay.md).  The pilot is a
+compute-limited trend check, not a shipped policy.

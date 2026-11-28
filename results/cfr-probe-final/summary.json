@@ -1,0 +1,40 @@
+{
+  "hands": 1500,
+  "repeats": 4,
+  "seed": "p4-final",
+  "workers": 8,
+  "clock_limit": 180.0,
+  "decision_timeout": 10.0,
+  "wall_seconds": 12.509935929996573,
+  "all_valid": true,
+  "clock_stats": {
+    "frontier_solver": {
+      "max_clock_used": 2.481,
+      "min_clock_remaining": 177.519,
+      "max_response_seconds": 0.004510064001806313,
+      "max_startup_seconds": 0.7262522040000476
+    },
+    "frontier": {
+      "max_clock_used": 2.051,
+      "min_clock_remaining": 177.949,
+      "max_response_seconds": 0.0021589780008071102,
+      "max_startup_seconds": 0.7140939070013701
+    }
+  },
+  "standings": [
+    {
+      "bot": "frontier",
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "net": 3319
+    },
+    {
+      "bot": "frontier_solver",
+      "wins": 0,
+      "losses": 1,
+      "ties": 0,
+      "net": -3319
+    }
+  ]
+}

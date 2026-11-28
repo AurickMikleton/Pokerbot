@@ -1,0 +1,10 @@
+bot,wins,losses,ties,net
+frontier,7,1,0,425900
+mc_tight3,7,1,0,62880
+frontier_preflop,6,2,0,506167
+frontier_numpy,6,2,0,447513
+exp_rng_gated2,4,4,0,414396
+frontier_frozen,3,5,0,348861
+monte_carlo,2,6,0,33978
+rule_book,1,7,0,-193567
+calling_station,0,8,0,-2046128

@@ -1,0 +1,118 @@
+{
+  "hands": 300,
+  "repeats": 2,
+  "seed": "p4-probe",
+  "workers": 10,
+  "clock_limit": 180.0,
+  "decision_timeout": 10.0,
+  "wall_seconds": 20.89672646299732,
+  "all_valid": true,
+  "clock_stats": {
+    "frontier_cfr": {
+      "max_clock_used": 0.401,
+      "min_clock_remaining": 179.599,
+      "max_response_seconds": 0.0019826899988402147,
+      "max_startup_seconds": 0.7135062579982332
+    },
+    "rule_book": {
+      "max_clock_used": 0.061,
+      "min_clock_remaining": 179.939,
+      "max_response_seconds": 0.001091889000235824,
+      "max_startup_seconds": 0.054462788997625466
+    },
+    "frontier_numpy": {
+      "max_clock_used": 0.468,
+      "min_clock_remaining": 179.532,
+      "max_response_seconds": 0.0024451659992337227,
+      "max_startup_seconds": 0.07340614699933212
+    },
+    "monte_carlo": {
+      "max_clock_used": 1.35,
+      "min_clock_remaining": 178.65,
+      "max_response_seconds": 0.0023864559989306144,
+      "max_startup_seconds": 0.05042292700090911
+    },
+    "frontier_solver": {
+      "max_clock_used": 0.604,
+      "min_clock_remaining": 179.396,
+      "max_response_seconds": 0.003750601998035563,
+      "max_startup_seconds": 0.6881965510001464
+    },
+    "frontier": {
+      "max_clock_used": 0.501,
+      "min_clock_remaining": 179.499,
+      "max_response_seconds": 0.0020551089983200654,
+      "max_startup_seconds": 0.6784067890002916
+    },
+    "calling_station": {
+      "max_clock_used": 0.071,
+      "min_clock_remaining": 179.929,
+      "max_response_seconds": 0.0011688380000123288,
+      "max_startup_seconds": 0.027552412000659388
+    },
+    "mc_tight3": {
+      "max_clock_used": 1.219,
+      "min_clock_remaining": 178.781,
+      "max_response_seconds": 0.00282001199957449,
+      "max_startup_seconds": 0.05206976299814414
+    }
+  },
+  "standings": [
+    {
+      "bot": "frontier_numpy",
+      "wins": 7,
+      "losses": 0,
+      "ties": 0,
+      "net": 37285
+    },
+    {
+      "bot": "frontier_solver",
+      "wins": 5,
+      "losses": 2,
+      "ties": 0,
+      "net": 46759
+    },
+    {
+      "bot": "frontier",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "net": 38891
+    },
+    {
+      "bot": "monte_carlo",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "net": 16834
+    },
+    {
+      "bot": "mc_tight3",
+      "wins": 4,
+      "losses": 3,
+      "ties": 0,
+      "net": 3980
+    },
+    {
+      "bot": "frontier_cfr",
+      "wins": 2,
+      "losses": 5,
+      "ties": 0,
+      "net": 17167
+    },
+    {
+      "bot": "rule_book",
+      "wins": 2,
+      "losses": 5,
+      "ties": 0,
+      "net": -9758
+    },
+    {
+      "bot": "calling_station",
+      "wins": 0,
+      "losses": 7,
+      "ties": 0,
+      "net": -151158
+    }
+  ]
+}

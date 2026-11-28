@@ -88,3 +88,20 @@ Reproduce the fix comparison:
 ```sh
 python arena.py --bots frontier exp_ultra3 mc_tight3 monte_carlo --hands 1500 --repeats 4 --workers 8
 ```
+
+## CFR experiments (`frontier_*`)
+
+These are solver integrations, not shipped bots.  They are useful for testing
+the lookup path and the fallback, and they pass `upstream/check_bot.py`.
+
+| Bot | What it does | Head-to-head vs `frontier` |
+|---|---|---|
+| `frontier_preflop` | P1 169-class preflop chart + `frontier` fallback | −5.4 ± 11.7 (1,500 × 4) |
+| `frontier_preflop_greedy` | Same chart, greedy action choice | −1.1 ± 3.9 (1,500 × 4) |
+| `frontier_preflop_premium` | Greedy chart + premium-hand raise calibration | +5.0 ± 11.3 (1,000 × 4) |
+| `frontier_solver` | P1 chart + river-only blueprint + `frontier` on flop/turn | −13.8 ± 5.2 (1,500 × 4) |
+| `frontier_cfr` | P1 chart + all-street blueprint + `frontier` fallback | −92.5 ± 12.0 (300 × 2) |
+
+The full blueprint is archived; the river-only and preflop variants are
+neutral rather than upgrades.  The charts and tables are described in
+`docs/cfr.md`.

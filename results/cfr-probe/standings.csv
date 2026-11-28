@@ -1,0 +1,9 @@
+bot,wins,losses,ties,net
+frontier_numpy,7,0,0,37285
+frontier_solver,5,2,0,46759
+frontier,4,3,0,38891
+monte_carlo,4,3,0,16834
+mc_tight3,4,3,0,3980
+frontier_cfr,2,5,0,17167
+rule_book,2,5,0,-9758
+calling_station,0,7,0,-151158

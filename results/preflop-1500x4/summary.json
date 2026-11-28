@@ -1,0 +1,131 @@
+{
+  "hands": 1500,
+  "repeats": 4,
+  "seed": "bench",
+  "workers": 12,
+  "clock_limit": 180.0,
+  "decision_timeout": 10.0,
+  "wall_seconds": 175.7808974139989,
+  "all_valid": true,
+  "clock_stats": {
+    "frontier_preflop": {
+      "max_clock_used": 2.284,
+      "min_clock_remaining": 177.716,
+      "max_response_seconds": 0.007895771999756107,
+      "max_startup_seconds": 0.998924862997228
+    },
+    "frontier_numpy": {
+      "max_clock_used": 3.267,
+      "min_clock_remaining": 176.733,
+      "max_response_seconds": 0.010718174999055918,
+      "max_startup_seconds": 0.1002101739977661
+    },
+    "frontier": {
+      "max_clock_used": 3.262,
+      "min_clock_remaining": 176.738,
+      "max_response_seconds": 0.010591636000754079,
+      "max_startup_seconds": 1.0163928090005356
+    },
+    "rule_book": {
+      "max_clock_used": 0.666,
+      "min_clock_remaining": 179.334,
+      "max_response_seconds": 0.00979812300283811,
+      "max_startup_seconds": 0.09619487799864146
+    },
+    "monte_carlo": {
+      "max_clock_used": 7.878,
+      "min_clock_remaining": 172.122,
+      "max_response_seconds": 0.010890802997892024,
+      "max_startup_seconds": 0.06355733199961833
+    },
+    "calling_station": {
+      "max_clock_used": 0.992,
+      "min_clock_remaining": 179.008,
+      "max_response_seconds": 0.007440986002620775,
+      "max_startup_seconds": 0.033392000001185806
+    },
+    "exp_rng_gated2": {
+      "max_clock_used": 4.65,
+      "min_clock_remaining": 175.35,
+      "max_response_seconds": 0.011473227001260966,
+      "max_startup_seconds": 0.8886199170010514
+    },
+    "mc_tight3": {
+      "max_clock_used": 7.711,
+      "min_clock_remaining": 172.289,
+      "max_response_seconds": 0.01209884100171621,
+      "max_startup_seconds": 0.08176290299888933
+    },
+    "frontier_frozen": {
+      "max_clock_used": 3.381,
+      "min_clock_remaining": 176.619,
+      "max_response_seconds": 0.006159448999824235,
+      "max_startup_seconds": 0.9750211380014662
+    }
+  },
+  "standings": [
+    {
+      "bot": "frontier",
+      "wins": 7,
+      "losses": 1,
+      "ties": 0,
+      "net": 425900
+    },
+    {
+      "bot": "mc_tight3",
+      "wins": 7,
+      "losses": 1,
+      "ties": 0,
+      "net": 62880
+    },
+    {
+      "bot": "frontier_preflop",
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "net": 506167
+    },
+    {
+      "bot": "frontier_numpy",
+      "wins": 6,
+      "losses": 2,
+      "ties": 0,
+      "net": 447513
+    },
+    {
+      "bot": "exp_rng_gated2",
+      "wins": 4,
+      "losses": 4,
+      "ties": 0,
+      "net": 414396
+    },
+    {
+      "bot": "frontier_frozen",
+      "wins": 3,
+      "losses": 5,
+      "ties": 0,
+      "net": 348861
+    },
+    {
+      "bot": "monte_carlo",
+      "wins": 2,
+      "losses": 6,
+      "ties": 0,
+      "net": 33978
+    },
+    {
+      "bot": "rule_book",
+      "wins": 1,
+      "losses": 7,
+      "ties": 0,
+      "net": -193567
+    },
+    {
+      "bot": "calling_station",
+      "wins": 0,
+      "losses": 8,
+      "ties": 0,
+      "net": -2046128
+    }
+  ]
+}
