@@ -310,8 +310,26 @@ callers on uniform equity changed the picture (paired, 1,000 × 3):
 | vs `mc_tight3` | −4.9 | **+0.3 ± 0.1** |
 
 The gated variant is a net gain with no significant house-bot regression, so
-issue #6 (Phase 3B: retrain the linear layer with range-aware equity) is being
+issue #6 (Phase 3B: retrain the linear layer with range-aware equity) was
 pursued. The variant lives in `bots/exp_rng_gated2`.
+
+### Phase 3B: retraining result (failed)
+
+- Collected **55,849 decisions** from 18,000 hands (six opponents) with the
+  gated range-enabled bot; labelled with the teacher computed on the
+  range-aware equity.
+- Teacher agreement: **94.9%** for the retrained layer vs **88.8%** for the old
+  weights.
+- Head-to-head: **−37.7 ± 2.9** vs the pre-range control and **−40.0 ± 4.5** vs
+  the gated blend.
+- Field: `monte_carlo` +39.5 vs +59.2 control; `rule_book` +181.5 vs +212.2;
+  `calling_station` +1238.7 vs +1442.7; `mc_tight3` −40.7 vs −29.6;
+  `mc_tight2_3bet` −36.1 vs −8.6.
+
+Decision: **not shipped.** Better teacher agreement did not translate into
+strength (the same lesson as the earlier distillation). The gated preflop pilot
+`exp_rng_gated2` remains the best range variant (+10.7 vs the control) and is
+retained as a candidate; the shipped bots stay on the pre-range build.
 
 ## 9. Limitations and next steps
 

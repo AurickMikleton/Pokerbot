@@ -119,3 +119,9 @@ so it is not shipped. See `docs/results.md` §8.
 
 | `exp_rng_gated` | Preflop-only range, applied only when continuation width ≤ 0.5 | +6.1/+13.9 vs control; +113.6 vs MC; rule_book −42 |
 | `exp_rng_gated2` | Same at ≤ 0.4 (**Phase 3B pilot**) | **Passed**: +10.7 ± 5.6 head-to-head, house bots at parity, tight3 +0.3 vs −4.9 |
+
+## Phase 3B retraining
+
+| Bot | What it is | Result |
+|---|---|---|
+| `exp_3b` | Gated preflop range model + linear layer retrained on 55,849 real states labelled by the teacher with range-aware features | 94.9% teacher agreement (old 88.8%) but **−37.7 ± 2.9** vs the pre-range control and **−40.0 ± 4.5** vs `exp_rng_gated2`; field regressions. Not shipped. |

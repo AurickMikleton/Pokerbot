@@ -360,5 +360,47 @@
     },
     "hands": "1,000 x 3 (field), 1,500 x 4 (head-to-head)",
     "all_valid": true
+  },
+  "phase3b_retraining": {
+    "status": "implemented; failed ship gate; not shipped",
+    "data": "55,849 decisions from 18,000 hands (six opponents)",
+    "teacher_accuracy": {
+      "old_weights": 0.8883,
+      "retrained": 0.9487
+    },
+    "head_to_head": {
+      "vs_pre_range": {
+        "bb_per_100": -37.7,
+        "seed_se": 2.9
+      },
+      "vs_gated_blend": {
+        "bb_per_100": -40.0,
+        "seed_se": 4.5
+      }
+    },
+    "field": {
+      "monte_carlo": {
+        "retrained": 39.5,
+        "control": 59.2
+      },
+      "rule_book": {
+        "retrained": 181.5,
+        "control": 212.2
+      },
+      "calling_station": {
+        "retrained": 1238.7,
+        "control": 1442.7
+      },
+      "mc_tight3": {
+        "retrained": -40.7,
+        "control": -29.6
+      },
+      "mc_tight2_3bet": {
+        "retrained": -36.1,
+        "control": -8.6
+      }
+    },
+    "best_range_variant": "bots/exp_rng_gated2 (+10.7 +/- 5.6 vs pre-range, house bots at parity)",
+    "conclusion": "range-aware equity as a blend is the promising part; retraining the linear layer with it does not improve play"
   }
 }
