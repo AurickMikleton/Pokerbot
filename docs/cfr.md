@@ -54,9 +54,21 @@ Hash to an integer index. Target ≤ 1e6 infosets for the first full blueprint.
 - `solver/kuhn.py`, `solver/river.py`: validation games.
 - `tests/test_cfr.py`: value, exploitability, best-response dominance and
   distribution checks.
-- The full blueprint will need a compiled solver (C++/Rust) or a credited
-  open-source CFR engine; the Python solver is for correctness tests and small
-  subgames.
+- `solver/gpu_cfr.py`: vectorized public-tree CFR+ on CPU/CUDA, with per-class
+  regrets/average strategies and exact per-class best response. See
+  [docs/gpu.md](gpu.md) for hardware, correctness and benchmarks.
+- The full blueprint will need a compiled/batched traversal (C++/Rust/CUDA) or
+  Deep CFR; the Python solvers are the correctness reference and the
+  preflop/river engine.
+
+## GPU toolkit
+
+The RTX 5090 (32.6 GB) is available. The vectorized public-tree engine is
+**P2-ready** (river: ~2.2k iterations/s at 1,081 combos). P1 uses the CPU
+solver (the preflop tree is tiny and CPU is faster). P3 needs a
+compiled/batched traversal or Deep CFR: the tensor store fits 1e6 infosets at
+20–50 buckets (0.96–2.4 GB), but the Python traversal is the bottleneck.
+Details and projections: [docs/gpu.md](gpu.md).
 
 ## Validation (P0)
 
