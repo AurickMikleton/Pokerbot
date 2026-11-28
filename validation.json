@@ -297,5 +297,39 @@
       ]
     },
     "notes": "Host timing validation; container gameplay remains unverified. Both official checkers pass."
+  },
+  "range_equity_experiment": {
+    "status": "attempted, not shipped; Phase 1 gate not met",
+    "implementation": "169-class preflop strength table, PFR/VPIP/continuation range widths, board-connect filter, blended equity",
+    "head_to_head_vs_pre_range": {
+      "preflop_only_w075": {
+        "bb_per_100": 9.8,
+        "seed_se": 4.3
+      },
+      "preflop_only_w100": {
+        "bb_per_100": 7.2,
+        "seed_se": 5.6
+      },
+      "preflop_only_w050": {
+        "bb_per_100": -2.6,
+        "seed_se": 8.1
+      },
+      "full_model": {
+        "bb_per_100": -7.3,
+        "seed_se": 6.5
+      },
+      "soft_filter": {
+        "bb_per_100": -2.2,
+        "seed_se": 2.0
+      }
+    },
+    "field": {
+      "mc_tight3_gain": "range builds +19 vs control +5..+12",
+      "rule_book": "range +82..+124 vs control +148..+217",
+      "calling_station": "range +1304..+1404 vs control +1441..+1593"
+    },
+    "reason": "gains vs tight opponents, regressions vs loose/passive; policy thresholds are calibrated to uniform equity",
+    "next": "retrain/calibrate the linear policy with range-aware equity before revisiting",
+    "artifacts": "bots/exp_rng_* (p50/p75/p100, mild, soft, w40, vpip/vpip2/vpip3, noultra, full_d70) and ctrl_pre_range"
   }
 }

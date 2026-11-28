@@ -100,3 +100,19 @@ All are relative to greedy actions without calibration.
 | `exp_pre_fold` / `pre_fold2` / `pre_fold_ultra` | Fold more when a rare-raiser raises preflop | Hurt vs tight bots; rejected |
 
 The shipped behaviour is reproduced by `exp_ultra3` and `exp_mid05_ev`.
+
+## Range-aware equity experiments
+
+| Bot | What it is | Result |
+|---|---|---|
+| `ctrl_pre_range` | Pre-range build used as the control | — |
+| `exp_rng_p50` / `p75` / `p100` | Preflop-only range blend at w=0.5 / 0.75 / 1.0 | p75 best: +9.8 ± 4.3 vs control; p100 +7.2; p50 −2.6 |
+| `exp_rng_mild` | Full model with w=0.3/0.4/0.1 | Mixed, no consistent gain |
+| `exp_rng_soft` | Softer board filter (pairs, draws, overcards) | −2.2 ± 2.0 vs control |
+| `exp_rng_w40` | Full model with bet blend 0.4 | No gain |
+| `exp_rng_noultra` | Full model without the ultra-tight equity discount | Worse vs aggressive bots |
+| `exp_rng_full_d70` | Duplicate of the range-enabled full build | Reference |
+| `exp_rng_vpip` / `vpip2` / `vpip3` | VPIP- and checked-BB-aware preflop widths | Gains vs tight bots; `rule_book`/`calling_station` regressions remained |
+
+The range track failed its Phase 1 gate (≥+10 vs a target with no regression),
+so it is not shipped. See `docs/results.md` §8.

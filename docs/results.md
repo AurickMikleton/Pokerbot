@@ -266,7 +266,37 @@ A fourth branch targets **fit-or-fold opponents** (fold rate < 0.60, bet rate
 This is worth **+31…+43 bb/100 vs `rule_book`** and is neutral elsewhere
 (±5 vs `monte_carlo`, unchanged vs the tight bots).
 
-## 8. Limitations and next steps
+## 8. Range-aware equity experiment (attempted, not shipped)
+
+Issues #1–#3 implemented and evaluated a range-aware equity model:
+
+- a 169-class preflop equity-vs-random table expanded to 1,326 combos;
+- opponent preflop range inference from their line, observed raise frequency
+  and a VPIP/continuation width, with board-connect filtering on postflop
+  raises;
+- a blended equity feature `(1-w)·uniform + w·range`, with per-spot `w`.
+
+Head-to-head vs the pre-range control (1,500-hand duplicate matches × 4 seeds):
+
+| Variant | Result |
+|---|---|
+| preflop-only, `w = 0.75` | **+9.8 ± 4.3** |
+| preflop-only, `w = 1.0` | +7.2 ± 5.6 |
+| preflop-only, `w = 0.5` | −2.6 ± 8.1 |
+| full model (0.5/0.6/0.2 + board filter) | −7.3 ± 6.5 |
+| softer board filter | −2.2 ± 2.0 |
+
+Field (paired, 1,000-hand × 3 seeds): the range builds gained vs the tight
+bots (`mc_tight3` ≈ +19 vs +5…+12 for the control) but regressed vs `rule_book`
+(+82…+124 vs +148…+217) and `calling_station` (+1304…+1404 vs +1441…+1593).
+VPIP/continuation-aware range widths did not remove those regressions.
+
+Decision: **not shipped.** It fails the Phase 1 ship gate (≥+10 vs a target with
+no regression): the linear policy's thresholds are calibrated to uniform-random
+equity, and reshaping that input requires retraining, not a blend. The model and
+all evaluation variants remain under `bots/exp_rng_*`.
+
+## 9. Limitations and next steps
 
 - Everything is tuned against the house bots; the tournament opponents are
   other teams. The passive branch and the −2.0 penalty are the most
