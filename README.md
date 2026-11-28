@@ -91,17 +91,20 @@ opponent hands, with a small bounded decision budget. This does not perform
 range inference and can overestimate equity against tight aggression.
 
 `frontier` plays the 12 → 4 linear policy greedily (highest-probability legal
-action), applies a small measured penalty to postflop raises (the learned policy
-over-raised) except against opponents that almost never bet, where it also
-doubles its value-bet sizes. It never updates its weights during a game. An optional 12 → 6 → 4
+action) with four measured opponent regimes: a postflop raise penalty against
+default opponents, doubled value-bet sizes against stations, steal/bluffing
+against ultra-tight opponents, and a relaxed penalty against fit-or-fold
+opponents. It never updates its weights during a game. An optional 12 → 6 → 4
 residual correction (`pretrained.pt`) can be added by offline training; the
 shipped bot has none, because greedy validation found every trained correction
 scored worse than the plain baseline. `frontier_frozen` is the same policy with
 random action sampling and serves as the greedy-vs-sampling ablation;
 `frontier_numpy` is the linear policy with small NumPy SGD updates at hand end,
 stopped at low clock. Rollouts for training enable sampling through
-`SAMPLE_ACTIONS`, so PPO explores; deployment is always greedy. Online learning
-is noisy and can make play worse; evaluate it over many seeds with `bench.py`.
+`SAMPLE_ACTIONS`, so PPO explores; deployment is always greedy. The runtime
+`policy.py` only defines the 12 features; the offline teacher labeler lives in
+`warmstart.py`. Online learning is noisy and can make play worse; evaluate it
+over many seeds with `bench.py`.
 
 ## Rules and submission
 
@@ -197,16 +200,17 @@ secret; build with `--secret id=proxy_ca,src=/etc/ssl/certs/ca-certificates.crt`
 Allow several gigabytes of free disk for two simultaneous Torch containers,
 especially with Docker's VFS storage driver.
 
-The current `frontier` (greedy linear policy, no residual checkpoint, postflop
-raise calibration) was measured across several duplicate-seed sets
-(1,000–1,500 hands, 3–4 seeds each): **+95.1 ± 17.5 bb/100 against the originally
-shipped bot**, +77.3 ± 4.2 against the previous greedy build, +57.5 ± 10.4
-against `monte_carlo` (which beat the original bot by 63.8 bb/100), +126.4
-against `rule_book`, +202.4 against `calling_station`, +92.9 against the sampling
-`frontier_frozen`, and +27.9 against `fold`. All runs valid; the bot went 5–0
-and 6–0 in local round robins. Greedy validation also replaced sampled validation
-in `train.py`; every trained correction checkpoint scored below the plain
-baseline, so none ships.
+The current `frontier` (greedy linear policy, no residual checkpoint, four
+opponent regimes) was measured on 1,000-hand duplicate matches over three seeds
+(seed `finalbuild`): **+67.0 ± 22.9 bb/100 vs `monte_carlo`**, +150.0 ± 15.8 vs
+`rule_book`, +1557.7 ± 64.1 vs `calling_station`, +1.6 ± 8.9 vs the ultra-tight
+`mc_tight3`, +42.8 ± 10.1 vs the sampling `frontier_frozen`, and parity vs
+`frontier_numpy` (−6.8 ± 8.9). Against `fold`: +29.7 ± 0.2 (prior seed set).
+Earlier sets measured **+95.1 ± 17.5 against the originally shipped bot**. All
+runs valid; `frontier` and `frontier_numpy` each went 5–1. The full per-variant
+record and build history are in [docs/results.md](docs/results.md). Greedy
+validation also replaced sampled validation in `train.py`; every trained
+correction checkpoint scored below the plain baseline, so none ships.
 
 `results/adaptation_final/` records an older adaptive-residual build, not the
 current `frontier` (which ships frozen) or `frontier_numpy` (linear SGD). It

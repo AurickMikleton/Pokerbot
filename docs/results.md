@@ -14,18 +14,34 @@ Three bots ship; all pass `upstream/check_bot.py` and are rules-compliant.
 |---|---|---|
 | `frontier` | PyTorch (approved; single-threaded inference only) | Primary submission |
 | `frontier_numpy` | NumPy + eval7 | Default-library fallback, at parity with `frontier` |
-| `frontier_frozen` | PyTorch | Ablation: same weights, sampled actions instead of greedy |
+| `frontier_frozen` | PyTorch | Ablation: same weights and branches, sampled actions instead of greedy |
 
-Final measured strength (1,200-hand duplicate matches × 3 seeds; bb/100 with
-seed-level standard error; positive = the bot wins):
+Final snapshot (1,000-hand duplicate matches × 3 seeds, seed `finalbuild`;
+bb/100 with seed-level standard error; positive = the bot wins):
 
-| Bot | vs `monte_carlo` | vs `rule_book` | vs `calling_station` | vs `fold` | Record |
+| Bot | vs `monte_carlo` | vs `rule_book` | vs `calling_station` | vs `mc_tight3` | Record |
 |---|---|---|---|---|---|
-| `frontier` | **+67.4 ± 16.3** | **+114.0 ± 38.8** | **+1483.3 ± 83.8** | **+29.7 ± 0.2** | 5–0 |
-| `frontier_numpy` | +59.3 ± 27.7 | +138.8 ± 40.4 | +1549.2 ± 88.3 | +30.1 ± 0.3 | 4–1 (lost to `frontier`) |
-| `frontier_frozen` | −67.0 ± 18.2 | +39.1 ± 4.7 | +379.5 ± 28.4 | +44.3 ± 0.1 | 3–3 |
+| `frontier` | **+67.0 ± 22.9** | **+150.0 ± 15.8** | **+1557.7 ± 64.1** | **+1.6 ± 8.9** | 5–1 |
+| `frontier_numpy` | +76.7 ± 14.2 | +108.3 ± 43.1 | +1628.6 ± 48.6 | −4.2 ± 6.9 | 5–1 |
+| `frontier_frozen` | +21.8 ± 31.9 | +49.9 ± 14.6 | +1559.4 ± 16.8 | −24.6 ± 9.4 | 3–3 |
 
-`frontier` vs `frontier_numpy`: +7.1 ± 12.7 bb/100 — statistical parity.
+`frontier` vs `frontier_frozen`: **+42.8 ± 10.1** (greedy beats sampling).
+`frontier` vs `frontier_numpy`: −6.8 ± 8.9 — statistical parity.
+Against `fold`: +29.7 ± 0.2 (previous seed set; that matchup is unaffected by
+the opponent branches).
+
+### Build history
+
+| Commit | Change | Effect |
+|---|---|---|
+| `8f619c5` | cleanup, baseline | — |
+| `b518a24` | greedy actions, no residual checkpoint | +58…+65 vs sampling; +42.9 vs the trained checkpoint |
+| `b343bf5` | postflop raise penalty −2.0 | +77.3 vs uncalibrated |
+| `6d208b8` | passive-opponent branch | +193 vs `calling_station` |
+| `65db5c3` | 2× value sizing vs passives | +1114 vs `calling_station` |
+| `e979f28` | ultra-tight branch | `mc_tight3` −53…−83 → −2…−12 |
+| `1254cda` | fit-or-fold branch | `rule_book` +31…+43 |
+| `855c83c` | refactor, docs, parity tests | behaviour-identical (0 mismatches / 480 decisions) |
 
 ## 2. How the bot works
 
@@ -61,14 +77,19 @@ random opponent hand. No opponent hole cards or deck information are used.
 - Illegal classes are masked; raise-to amounts are clamped to
   `round_state.raise_bounds()`.
 
-### Two measured calibrations
+### Four opponent regimes (hand-calibrated on top of the learned logits)
 
-1. **Postflop raise penalty** (`POSTFLOP_RAISE_BIAS = -2.0` on both raise logits,
-   postflop only). The raw policy raised far too often after the flop.
-2. **Passive-opponent branch** (`PASSIVE_RATIO = 0.04`): if the opponent has
-   faced a bet in ≤4% of our decisions, the penalty is dropped and value-bet
-   sizes are doubled (`PASSIVE_VALUE_SCALE = 2.0`). Measured betting frequencies:
-   `calling_station`/`fold` = 0.00, `monte_carlo` = 0.06–0.21, `rule_book` = 0.24.
+| Regime | Detection | Effect |
+|---|---|---|
+| **Station** | bet rate ≤ 0.04 **and** fold rate ≤ 0.35 | no penalty; **2× value-bet sizes** |
+| **Ultra-tight** | fold rate > 0.78 **and** bet rate < 0.10 | +3 raise logits when checked to; preflop +1; equity × 0.70 when facing a bet |
+| **Fit-or-fold** | fold rate < 0.60, bet rate > 0.22, ≥80 decisions, ≥15 bets | penalty −0.5 instead of −2.0 |
+| **Default** | everything else | penalty −2.0 on both raise logits, postflop |
+
+The detection thresholds come from measured opponent statistics:
+`calling_station`/`fold` bet 0.00 of the time, `monte_carlo` 0.06–0.21,
+`rule_book` 0.24; fold-to-bet rates are ~0.05 for stations, 0.55 for
+`rule_book`, 0.66–0.73 for `monte_carlo` and 0.83–0.88 for `mc_tight3`.
 
 ### Clock and safety
 
@@ -95,6 +116,8 @@ clock is tight). It reaches parity with the PyTorch bot.
 | Postflop raise calibration −2.0 | calibrated vs uncalibrated greedy | **+77.3 ± 4.2** |
 | Passive-opponent switch | switch vs fixed calibration | **+3.8 ± 2.6** head-to-head; **+193** vs `calling_station` |
 | Passive value sizing 2× | 2× vs 1× (passive branch only) | **+1114** vs `calling_station` |
+| Ultra-tight branch | `mc_tight3` vs pre-fix frontier | **−53…−83 → −2…−12** |
+| Fit-or-fold branch | vs `rule_book` | **+31…+43** (e.g. +150 vs +114) |
 | Overall | calibrated bot vs original shipped bot | **+95.1 ± 17.5** |
 
 ## 4. Every experiment
@@ -160,7 +183,21 @@ named in each row. All are duplicate-match bb/100 with seed-level SE.
 | `exp_ev_passive` | `exp_ev` with postflop raises disabled | Worse |
 | `exp_ev_value` | `exp_ev` raising only with strong equity | Worse |
 
-### 4.6 NumPy deployment
+### 4.6 Anti-tight, fit-or-fold and preflop experiments
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_fix_eq` / `exp_fix_both` | Discount equity when a rarely-betting opponent bets | Cut the tight-bot loss from ~−73 to ~−18; best pre-ultra fix |
+| `exp_fix_bluff` | More aggression against high-folding opponents | Worse (over-bluffed into strong calls) |
+| `exp_fix_station_eq` | Station check + equity discount | ~−18 vs tight, +76 vs `monte_carlo` |
+| `exp_ultra2` / `ultra3` | Steal/bluff vs ultra-tight + equity 0.80 | `ultra3` at parity vs tight, +67 vs MC (shipped family) |
+| `exp_u_disc70` | Ultra equity discount 0.70 | −7.9 vs tight, +89 vs MC (shipped value) |
+| `exp_bluff_p2_pre` | +2 bluff bias and preflop +1 | Best vs tight (−2.9) but −47 vs MC; rejected |
+| `exp_mid05` / `mid10` / `mid15` | Fit-or-fold branch with −0.5 / −1.0 / −1.5 | −0.5 best; shipped |
+| `exp_mid05_ev` / `mid10_ev` | Mid branch with an evidence gate | `mid05_ev` shipped: +31…+43 vs `rule_book`, neutral elsewhere |
+| `exp_pre_fold` / `pre_fold2` / `pre_fold_ultra` | Fold more when a rare-raiser raises preflop | Hurt vs tight bots (−28 vs −2); rejected |
+
+### 4.7 NumPy deployment
 
 | Bot | What it does | Result |
 |---|---|---|
@@ -178,7 +215,8 @@ named in each row. All are duplicate-match bb/100 with seed-level SE.
   their matchups carry SEs of 5–40 bb/100; `fold` and `calling_station` are
   nearly deterministic (SE < 1).
 - **Sample sizes**: exploratory sweeps used 1,000–1,500 hands × 3–5 seeds;
-  final checks used 1,200 hands × 3 seeds. Differences below ~10 bb/100 are
+  final snapshots used 1,000 hands × 3 seeds (`finalbuild`) and branch
+  validations used 1,500 hands × 4 seeds. Differences below ~10 bb/100 are
   usually not resolvable, except in low-variance matchups.
 - **Sources**: evaluation outputs are summarized in `validation.json`; the
   per-run directories were scratch data. `bots/exp_*` lets every variant be
@@ -220,8 +258,8 @@ Every opponent lost to `frontier` except one class:
   rate < 0.10): steal/bluff when checked to, and discount equity by 0.70 when
   facing their bets. The station branch additionally requires a low fold rate.
 - Result: `frontier` vs `mc_tight3` is now **−2…−12 bb/100** (down from
-  53–83; within a few standard errors of parity), with no measurable change vs
-  `monte_carlo` (+63…+81), `calling_station` or `fold`.
+  53–83), and the final build snapshot measured **+1.6 ± 8.9** — parity — with
+  no measurable change vs `monte_carlo` (+63…+81), `calling_station` or `fold`.
 
 A fourth branch targets **fit-or-fold opponents** (fold rate < 0.60, bet rate
 > 0.22, after at least 80 decisions): the postflop penalty relaxes to −0.5.

@@ -1,10 +1,189 @@
 {
-  "unit_tests_passed": 22,
+  "current_build": {
+    "commit": "855c83c",
+    "date": "2026-11-28",
+    "snapshot": "1,000-hand duplicate matches x 3 seeds (seed finalbuild)",
+    "frontier": {
+      "vs_monte_carlo": {
+        "bb_per_100": 67.03,
+        "seed_se": 22.87
+      },
+      "vs_rule_book": {
+        "bb_per_100": 149.98,
+        "seed_se": 15.75
+      },
+      "vs_calling_station": {
+        "bb_per_100": 1557.71,
+        "seed_se": 64.12
+      },
+      "vs_mc_tight3": {
+        "bb_per_100": 1.64,
+        "seed_se": 8.85
+      },
+      "vs_frontier_frozen": {
+        "bb_per_100": 42.83,
+        "seed_se": 10.09
+      },
+      "vs_frontier_numpy": {
+        "bb_per_100": -6.75,
+        "seed_se": 8.88
+      },
+      "vs_fold": {
+        "bb_per_100": 29.7,
+        "seed_se": 0.2,
+        "note": "previous seed set; this matchup is unaffected by the branches"
+      },
+      "record": "5-1 (lost to frontier_numpy)"
+    },
+    "frontier_numpy": {
+      "vs_monte_carlo": {
+        "bb_per_100": 76.69,
+        "seed_se": 14.24
+      },
+      "vs_rule_book": {
+        "bb_per_100": 108.27,
+        "seed_se": 43.07
+      },
+      "vs_calling_station": {
+        "bb_per_100": 1628.63,
+        "seed_se": 48.64
+      },
+      "vs_mc_tight3": {
+        "bb_per_100": -4.23,
+        "seed_se": 6.86
+      },
+      "vs_frontier_frozen": {
+        "bb_per_100": 32.93,
+        "seed_se": 11.12
+      },
+      "record": "5-1 (lost to mc_tight3)"
+    },
+    "frontier_frozen": {
+      "vs_monte_carlo": {
+        "bb_per_100": 21.78,
+        "seed_se": 31.93
+      },
+      "vs_rule_book": {
+        "bb_per_100": 49.89,
+        "seed_se": 14.59
+      },
+      "vs_calling_station": {
+        "bb_per_100": 1559.37,
+        "seed_se": 16.79
+      },
+      "vs_mc_tight3": {
+        "bb_per_100": -24.55,
+        "seed_se": 9.38
+      },
+      "record": "3-3",
+      "note": "sampled actions instead of greedy"
+    },
+    "tests_passed": 28,
+    "all_valid": true
+  },
+  "build_history": [
+    {
+      "commit": "8f619c5",
+      "change": "repository cleanup / baseline"
+    },
+    {
+      "commit": "b518a24",
+      "change": "greedy actions, residual checkpoint removed",
+      "measurements": {
+        "greedy_vs_sampling_bb_per_100": [
+          58.2,
+          65.0
+        ],
+        "baseline_vs_trained_checkpoint_bb_per_100": 42.9
+      }
+    },
+    {
+      "commit": "b343bf5",
+      "change": "postflop raise penalty -2.0",
+      "measurements": {
+        "vs_uncalibrated_bb_per_100": 77.3
+      }
+    },
+    {
+      "commit": "6d208b8",
+      "change": "passive-opponent switch",
+      "measurements": {
+        "vs_calling_station_bb_per_100": 404.16,
+        "previous_vs_calling_station_bb_per_100": 211.32
+      }
+    },
+    {
+      "commit": "65db5c3",
+      "change": "2x value-bet sizes against passives",
+      "measurements": {
+        "vs_calling_station_bb_per_100": 1483.27,
+        "previous_vs_calling_station_bb_per_100": 211.32
+      }
+    },
+    {
+      "commit": "e979f28",
+      "change": "ultra-tight opponent branch",
+      "measurements": {
+        "frontier_vs_mc_tight3_before_bb_per_100": [
+          -53.2,
+          -83.1
+        ],
+        "after_bb_per_100": [
+          -12.0,
+          1.6
+        ]
+      }
+    },
+    {
+      "commit": "1254cda",
+      "change": "fit-or-fold opponent branch",
+      "measurements": {
+        "vs_rule_book_gain_bb_per_100": [
+          31,
+          43
+        ]
+      }
+    },
+    {
+      "commit": "855c83c",
+      "change": "code refactor, docs and parity tests",
+      "measurements": {
+        "behaviour_mismatches": 0,
+        "decisions_compared": 480
+      }
+    }
+  ],
+  "opponent_robustness": {
+    "suite": "bots/OPPONENTS.md (11 hand-written archetypes, 14 Monte-Carlo variants)",
+    "finding": "ultra-tight value bettor mc_tight3 beat the pre-fix frontier by 53-83 bb/100; all other opponents lost by 110-406 bb/100",
+    "fix": "ultra-tight branch: steal/bluff when checked to, equity x0.70 when facing a bet; station branch also requires a low fold rate",
+    "frontier_vs_mc_tight3_after_fix": {
+      "latest_bb_per_100": 1.64,
+      "latest_seed_se": 8.85,
+      "validated_range_bb_per_100": [
+        -12.0,
+        1.6
+      ]
+    },
+    "before_fix_range_bb_per_100": [
+      -53.2,
+      -83.1
+    ],
+    "frontier_vs_monte_carlo_after_fix": {
+      "bb_per_100": 67.03,
+      "seed_se": 22.87
+    },
+    "weak_archetypes_frontier_range_bb_per_100": [
+      110.6,
+      405.7
+    ],
+    "all_valid": true
+  },
   "skeleton_integrity": "all 8 exact",
   "smoke_games": 56,
   "smoke_hands": 5600,
   "smoke_valid": true,
-  "official_check_frontier": "passed; torch approval warning",
+  "official_check_frontier": "passed; PyTorch approved (single-threaded, inference-only)",
   "official_check_frontier_numpy": "passed; default libraries only",
   "container_validation": "image built; game invalid due filesystem exhaustion",
   "training": {
@@ -118,97 +297,5 @@
       ]
     },
     "notes": "Host timing validation; container gameplay remains unverified. Both official checkers pass."
-  },
-  "frontier_calibrated": {
-    "postflop_raise_bias": -2.0,
-    "matchups": "duplicate seeds, 1,000-1,500 hands, 3-5 repeats each",
-    "vs_originally_shipped_frontier_bb_per_100": 95.06,
-    "vs_originally_shipped_frontier_seed_se": 17.5,
-    "vs_previous_greedy_frontier_bb_per_100": 77.3,
-    "vs_previous_greedy_frontier_seed_se": 4.16,
-    "vs_monte_carlo_bb_per_100": 57.51,
-    "vs_monte_carlo_seed_se": 10.4,
-    "original_frontier_vs_monte_carlo_bb_per_100": -63.83,
-    "vs_frontier_frozen_bb_per_100": 92.93,
-    "vs_rule_book_bb_per_100": 126.38,
-    "vs_calling_station_bb_per_100": 202.43,
-    "vs_fold_bb_per_100": 27.91,
-    "round_robin_record": "5-0 at seed ship1, 6-0 at seed final3",
-    "all_valid": true,
-    "note": "greedy actions; trained residual checkpoints scored below the plain baseline and are not shipped"
-  },
-  "frontier_numpy_calibrated": {
-    "vs_previous_numpy_bot_bb_per_100": 113.04,
-    "vs_previous_numpy_seed_se": 10.18,
-    "vs_torch_frontier_bb_per_100": -4.08,
-    "vs_torch_frontier_seed_se": 7.14,
-    "hands": 15000,
-    "all_valid": true,
-    "change": "greedy actions plus the same postflop raise calibration; keeps the NumPy SGD updates"
-  },
-  "frontier_passive_switch": {
-    "trigger": "opponent betting frequency <= 0.04 of our decisions",
-    "vs_fixed_calibration_bb_per_100": 3.8,
-    "vs_fixed_calibration_seed_se": 2.6,
-    "vs_calling_station_bb_per_100": 404.16,
-    "vs_calling_station_seed_se": 5.5,
-    "previous_vs_calling_station_bb_per_100": 211.32,
-    "vs_monte_carlo_bb_per_100": 91.93,
-    "vs_monte_carlo_seed_se": 18.76,
-    "vs_rule_book_bb_per_100": 150.34,
-    "vs_rule_book_seed_se": 11.51,
-    "vs_fold_bb_per_100": 30.47,
-    "vs_fold_seed_se": 0.3,
-    "round_robin_record": "5-0 on seeds switch1 and switch2",
-    "hands": "1200 x 4 duplicate seeds",
-    "all_valid": true
-  },
-  "frontier_passive_value_sizing": {
-    "scale": 2.0,
-    "vs_calling_station_bb_per_100": 1483.27,
-    "vs_calling_station_seed_se": 83.84,
-    "before_switch_vs_calling_station_bb_per_100": 211.32,
-    "switch_only_vs_calling_station_bb_per_100": 404.16,
-    "vs_monte_carlo_bb_per_100": 67.41,
-    "vs_rule_book_bb_per_100": 114.03,
-    "vs_fold_bb_per_100": 29.69,
-    "round_robin_record": "frontier 5-0, frontier_numpy 4-1 at seed ship3",
-    "hands": "1200 x 3 duplicate seeds",
-    "all_valid": true,
-    "note": "aggressive-opponent behaviour is unchanged; 3x/5x scored higher against a pure calling station and were not chosen"
-  },
-  "opponent_robustness": {
-    "suite": "bots/OPPONENTS.md (11 archetypes, 14 Monte-Carlo variants)",
-    "finding": "ultra-tight value bettor (mc_tight3) beat the pre-fix frontier by 53-83 bb/100",
-    "fix": "ultra-tight branch: steal/bluff vs rare-betting high-folding opponents; equity discount vs their bets; station branch requires low fold rate",
-    "frontier_vs_mc_tight3_after_fix_bb_per_100": -7.9,
-    "frontier_vs_mc_tight3_seed_se": 4.5,
-    "before_fix_range_bb_per_100": [
-      -53.2,
-      -83.1
-    ],
-    "frontier_vs_monte_carlo_after_fix_bb_per_100": 63.4,
-    "frontier_vs_monte_carlo_seed_se": 7.1,
-    "weak_archetypes_frontier_range_bb_per_100": [
-      110.6,
-      405.7
-    ],
-    "all_valid": true
-  },
-  "frontier_midrange_branch": {
-    "trigger": "fold rate < 0.60, bet rate > 0.22, at least 80 decisions and 15 bets seen",
-    "bias": -0.5,
-    "vs_rule_book_bb_per_100": 186.8,
-    "vs_rule_book_seed_se": 17.4,
-    "previous_vs_rule_book_bb_per_100": 150.2,
-    "vs_monte_carlo_bb_per_100": 76.5,
-    "previous_vs_monte_carlo_bb_per_100": 82.0,
-    "vs_mc_tight3_bb_per_100": -10.8,
-    "previous_vs_mc_tight3_bb_per_100": -11.0,
-    "head_to_head_vs_previous_bb_per_100": 3.4,
-    "head_to_head_seed_se": 2.4,
-    "hands": "1500 x 4 duplicate seeds",
-    "all_valid": true,
-    "note": "consistent +31..+43 vs rule_book across three seed sets; no measurable cost elsewhere"
   }
 }

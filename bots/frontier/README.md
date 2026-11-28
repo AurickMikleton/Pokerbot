@@ -9,17 +9,21 @@ Unchanged skeleton and house bots credited to DevNet.CSU / MIT Pokerbots.
 Hand evaluator: eval7. Development assistance: OpenAI Codex.
 
 Ships the frozen 12 → 4 linear baseline (`initial.npz`) and plays the
-highest-probability legal action, with a small postflop raise penalty calibrated
-by duplicate-match testing (the raw policy over-raised). The penalty is skipped
-against opponents whose measured betting frequency is near zero, where value
-betting is better; those opponents also face doubled value-bet sizes. A third
-branch (fit-or-fold: folds ~55% and bets ~25%) relaxes the penalty for more
-aggression, and an ultra-tight branch (folds >78% of bets, bets <10%) steals
-when checked to and respects their bets. Weights never
-change during a game and every process starts from the same checkpoint. An optional `pretrained.pt` residual
-correction can be added by `train.py`; no checkpoint ships because greedy
-validation found the residual underperformed the plain baseline. Offline
-collectors enable exploratory sampling (see docs/pretraining.md).
+highest-probability legal action. The learned policy over-raised after the flop,
+so deployment applies four measured opponent regimes:
+
+- **station** (rarely bets **and** rarely folds): no raise penalty, 2× value-bet sizes;
+- **ultra-tight** (folds >78% of bets, bets <10%): steal/bluff when checked to,
+  respect their bets;
+- **fit-or-fold** (folds ~55%, bets ~25%): relax the raise penalty to −0.5;
+- **default**: −2.0 raise penalty.
+
+Weights never change during a game and every process starts from the same
+checkpoint. An optional `pretrained.pt` residual correction can be added by
+`train.py`; no checkpoint ships because greedy validation found the residual
+underperformed the plain baseline. Offline collectors enable exploratory
+sampling (see docs/pretraining.md). The runtime `policy.py` only defines the
+feature vector; the offline teacher labeler lives in `warmstart.py`.
 
 PyTorch was approved by the organizer for this team. The bot keeps the
 approval conditions: `OMP_NUM_THREADS`/`MKL_NUM_THREADS`/`OPENBLAS_NUM_THREADS`

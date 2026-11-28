@@ -82,3 +82,21 @@ All are relative to greedy actions without calibration.
 | `exp_n_greedy_nolearn` | Same, online SGD disabled | Slightly worse than keeping SGD |
 | `exp_n_greedy_bias` | Greedy + −2.0 postflop, keeps SGD | **Shipped as `frontier_numpy`** (+113.0 ± 10.2 vs the old NumPy bot; parity with `frontier`) |
 | `exp_n_greedy_bias_nolearn` | Same without SGD | Slightly worse |
+
+## Opponent-regime calibration (ultra-tight / fit-or-fold / preflop)
+
+| Bot | What it does | Result |
+|---|---|---|
+| `exp_fix_eq` / `exp_fix_both` | Discount equity when a rarely-betting opponent bets | Cut the tight-bot loss from ~−73 to ~−18; pre-ultra best |
+| `exp_fix_bluff` | More aggression against high-folding opponents | Worse (over-bluffed into strong calls) |
+| `exp_fix_station` / `exp_fix_station_eq` | Station check, then + equity discount | `station_eq` best: ~−18 vs tight, +76 vs `monte_carlo` |
+| `exp_fix_station_eq75` | Stronger discount (0.75) | Hurt vs `monte_carlo` |
+| `exp_fix_tightA` / `tightB` | Aggression + discount branch | Worse than the simpler `station_eq` |
+| `exp_bluff_p1` / `p2` / `p3` / `p2_pre` | Raise-logit boost vs folders (and preflop) | `p2_pre` best vs tight (−2.9) but −47 vs `monte_carlo`; rejected |
+| `exp_ultra2` / `exp_ultra2_nodisc` / `exp_ultra3` | Ultra-tight branch, with/without discount, +3 bias | `ultra3` shipped; no-discount −36.7 vs tight |
+| `exp_u_disc60` / `u_disc70` / `u_bias4` / `u_pre2` | Ultra parameter sweep | `disc70` chosen (−7.9 vs tight, +89 vs MC) |
+| `exp_mid05` / `mid10` / `mid15` | Fit-or-fold branch at −0.5 / −1.0 / −1.5 | `mid05` best |
+| `exp_mid05_ev` / `mid10_ev` | Mid branch with an evidence gate | `mid05_ev` shipped: +31…+43 vs `rule_book` |
+| `exp_pre_fold` / `pre_fold2` / `pre_fold_ultra` | Fold more when a rare-raiser raises preflop | Hurt vs tight bots; rejected |
+
+The shipped behaviour is reproduced by `exp_ultra3` and `exp_mid05_ev`.
