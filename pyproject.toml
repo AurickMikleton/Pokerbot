@@ -24,7 +24,7 @@ extend-exclude = [
 select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["arena", "clock_budget", "player", "policy", "pretraining", "range_model", "skeleton"]
+known-first-party = ["arena", "clock_budget", "player", "policy", "pretraining", "range_model", "skeleton", "solver"]
 
 [tool.ruff.lint.per-file-ignores]
 # Bot players set thread limits before importing the numerical libraries.
