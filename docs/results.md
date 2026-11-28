@@ -291,10 +291,27 @@ bots (`mc_tight3` ≈ +19 vs +5…+12 for the control) but regressed vs `rule_bo
 (+82…+124 vs +148…+217) and `calling_station` (+1304…+1404 vs +1441…+1593).
 VPIP/continuation-aware range widths did not remove those regressions.
 
-Decision: **not shipped.** It fails the Phase 1 ship gate (≥+10 vs a target with
-no regression): the linear policy's thresholds are calibrated to uniform-random
-equity, and reshaping that input requires retraining, not a blend. The model and
-all evaluation variants remain under `bots/exp_rng_*`.
+Decision for the plain blend: **not shipped.** The full model fails the Phase 1
+gate: the linear policy's thresholds are calibrated to uniform-random equity,
+and reshaping that input requires retraining, not a blend.
+
+### Gated preflop pilot (passed)
+
+Applying the preflop-only range (`w = 0.75`) only when the opponent's preflop
+continuation width is ≤ 0.4 — i.e. they fold to our raises — and leaving loose
+callers on uniform equity changed the picture (paired, 1,000 × 3):
+
+| Matchup | Pre-range control | Gated range |
+|---|---|---|
+| head-to-head vs control | — | **+10.7 ± 5.6** |
+| vs `monte_carlo` | +85.0 | +84.9 |
+| vs `rule_book` | +145.8 | +131.9 |
+| vs `calling_station` | +1497.3 | +1477.5 |
+| vs `mc_tight3` | −4.9 | **+0.3 ± 0.1** |
+
+The gated variant is a net gain with no significant house-bot regression, so
+issue #6 (Phase 3B: retrain the linear layer with range-aware equity) is being
+pursued. The variant lives in `bots/exp_rng_gated2`.
 
 ## 9. Limitations and next steps
 

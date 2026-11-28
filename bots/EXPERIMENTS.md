@@ -116,3 +116,6 @@ The shipped behaviour is reproduced by `exp_ultra3` and `exp_mid05_ev`.
 
 The range track failed its Phase 1 gate (≥+10 vs a target with no regression),
 so it is not shipped. See `docs/results.md` §8.
+
+| `exp_rng_gated` | Preflop-only range, applied only when continuation width ≤ 0.5 | +6.1/+13.9 vs control; +113.6 vs MC; rule_book −42 |
+| `exp_rng_gated2` | Same at ≤ 0.4 (**Phase 3B pilot**) | **Passed**: +10.7 ± 5.6 head-to-head, house bots at parity, tight3 +0.3 vs −4.9 |

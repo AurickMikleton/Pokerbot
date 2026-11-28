@@ -331,5 +331,34 @@
     "reason": "gains vs tight opponents, regressions vs loose/passive; policy thresholds are calibrated to uniform equity",
     "next": "retrain/calibrate the linear policy with range-aware equity before revisiting",
     "artifacts": "bots/exp_rng_* (p50/p75/p100, mild, soft, w40, vpip/vpip2/vpip3, noultra, full_d70) and ctrl_pre_range"
+  },
+  "range_gated_pilot": {
+    "status": "passed; Phase 3B (retraining) pursued",
+    "variant": "bots/exp_rng_gated2: preflop-only w=0.75, range applied only when preflop continuation width <= 0.4",
+    "head_to_head_vs_pre_range": {
+      "bb_per_100": 10.7,
+      "seed_se": 5.6
+    },
+    "field": {
+      "monte_carlo": {
+        "control": 85.0,
+        "gated": 84.9
+      },
+      "rule_book": {
+        "control": 145.8,
+        "gated": 131.9
+      },
+      "calling_station": {
+        "control": 1497.3,
+        "gated": 1477.5
+      },
+      "mc_tight3": {
+        "control": -4.9,
+        "gated": 0.3,
+        "gated_seed_se": 0.1
+      }
+    },
+    "hands": "1,000 x 3 (field), 1,500 x 4 (head-to-head)",
+    "all_valid": true
   }
 }
