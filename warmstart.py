@@ -2,15 +2,30 @@
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "bots/frontier"))
-from policy import teacher
+
+
+def teacher(x):
+    """Hand-written labeler used to build initial.npz; not used at runtime."""
+    e, street, seat, pot, cost, stack, odds, fold, agg, _, _, facing = x
+    # Conservative equity discount is a heuristic, not a solved poker strategy.
+    adjusted = (
+        e ** (1 + min(1.5, cost / max(0.001, pot - cost)) * (0.5 if street == 0 else 1))
+        if facing
+        else e
+    )
+    if adjusted > 0.80:
+        return 3
+    if adjusted > 0.65 and cost <= pot:
+        return 2
+    if cost > 0:
+        return 1 if adjusted > odds + 0.05 else 0
+    return 1
 
 
 def main():

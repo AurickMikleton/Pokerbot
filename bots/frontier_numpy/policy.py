@@ -1,6 +1,11 @@
-"""Shared feature schema and compact baseline policy; no hidden-card inputs."""
+"""Feature schema and the NumPy linear policy used by frontier_numpy."""
 
 import numpy as np
+
+from skeleton.states import STARTING_STACK
+
+POT_SCALE = 2 * STARTING_STACK
+STACK_SCALE = STARTING_STACK
 
 
 def features(equity, street, seat, pot, cost, stack, fold_rate, aggression):
@@ -9,9 +14,9 @@ def features(equity, street, seat, pot, cost, stack, fold_rate, aggression):
             equity,
             street / 5,
             seat,
-            pot / 800,
-            cost / 400,
-            stack / 400,
+            pot / POT_SCALE,
+            cost / STACK_SCALE,
+            stack / STACK_SCALE,
             cost / max(1, pot + cost),
             fold_rate,
             aggression,
@@ -23,25 +28,8 @@ def features(equity, street, seat, pot, cost, stack, fold_rate, aggression):
     )
 
 
-def teacher(x):
-    e, street, seat, pot, cost, stack, odds, fold, agg, _, _, facing = x
-    # Conservative equity discount is a heuristic, not a solved poker strategy.
-    adjusted = (
-        e ** (1 + min(1.5, cost / max(0.001, pot - cost)) * (0.5 if street == 0 else 1))
-        if facing
-        else e
-    )
-    if adjusted > 0.80:
-        return 3
-    if adjusted > 0.65 and cost <= pot:
-        return 2
-    if cost > 0:
-        return 1 if adjusted > odds + 0.05 else 0
-    return 1
-
-
 class NumpyPolicy:
-    """Linear softmax policy with the simple SGD update used by frontier_numpy."""
+    """Linear softmax policy with the small SGD update used in-game."""
 
     def __init__(self, path):
         with np.load(path) as initial:
